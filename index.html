@@ -10,38 +10,43 @@
 
 <body>
   <header>
+    <nav class="lang-switch" aria-label="Language">
+      <button type="button" data-lang="vi" lang="vi">Tiếng Việt</button>
+      <button type="button" data-lang="en" lang="en">English</button>
+    </nav>
     <h1 id="name"></h1>
     <p id="headline"></p>
   </header>
 
 
   <details id="about" open>
-    <summary>Về mình</summary>
+    <summary data-i18n="about">Về mình</summary>
     <p id="summary"></p>
   </details>
 
 
   <details id="projects" open>
-    <summary>Dự án</summary>
+    <summary data-i18n="projects">Dự án</summary>
     <div id="project-list" ></div>
   </details>
 
 
   <details id="certs">
-    <summary>Chứng chỉ</summary>
+    <summary data-i18n="certs">Chứng chỉ</summary>
     <div id="cert-list" class="cert-list"></div>
   </details>
 
 
   <details id="posts">
-    <summary>Bài viết</summary>
+    <summary data-i18n="posts">Bài viết</summary>
+    <p id="posts-note" class="posts-note"></p>
     <div id="post-list" class="post-list"></div>
   </details>
 
 
 
   <details id="contact">
-    <summary>Liên hệ</summary>
+    <summary data-i18n="contact">Liên hệ</summary>
     <div id="contact-icons" class="contact-icons"></div>
   </details>
 

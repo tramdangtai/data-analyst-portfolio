@@ -33,17 +33,23 @@ Full descriptions, skills and dates are in [`data/projects.json`](data/projects.
 
 ## How this site works
 
+Static and bilingual. No backend, no build step, no database.
+
 ```
-index.html          layout only, no content
-assets/js/main.js   fetches the JSON and renders
+index.html             layout only, no content
+assets/js/main.js      language handling, fetches the JSON and renders
 assets/css/style.css
-data/profile.json   name, headline, summary, contacts
-data/projects.json  the 17 projects above
-data/certs.json     certificates
-data/posts.json     LinkedIn posts
+data/profile.json      name, headline, summary, contacts   (vi)
+data/profile.en.json   the same, in English
+data/projects.json     the 17 projects above               (vi)
+data/projects.en.json  the same, in English
+data/certs.json        certificates      (not translated: course names)
+data/posts.json        LinkedIn posts    (not translated: original Vietnamese)
 ```
 
-**To add a project:** append an object to `data/projects.json` and commit. Nothing else. Entries render newest first, so keep the array sorted by `end` descending.
+**Language.** The page picks English unless the browser asks for Vietnamese, and the two buttons in the header override that. The choice is remembered in `localStorage`. Section headings and labels live in the `I18N` object at the top of `main.js`; only `profile` and `projects` have translated data files, listed in the `TRANSLATED` set.
+
+**To add a project:** append an object to `data/projects.json` **and** `data/projects.en.json`, then commit. Entries render newest first, so keep both arrays sorted by `end` descending. The two files must stay in the same order, because they are separate lists, not a merged one.
 
 ```json
 {

@@ -1,0 +1,340 @@
+[
+    {
+        "title": "Automating Product Images in Promotion Proposals",
+        "start": "2026-08",
+        "end": "2026-08",
+        "description": "Promotion proposals sent to customers need a picture of every product, and the pictures were being inserted one at a time by hand.<br><br>I replaced the whole job with a single formula: 429 SKUs, from roughly 1.5 person-days of manual work down to one calculation.<br><br>Before leaving, I handed over a coverage table for all 11,906 items so the rest of the catalogue could use the same method.<br><br>To be clear about the limit: that full coverage table had not gone into real use before my last day.",
+        "skills": {
+            "technical": [
+                "Microsoft Excel",
+                "Excel Automation",
+                "Image Handling",
+                "Data Preparation"
+            ],
+            "soft": [
+                "Process Automation",
+                "Handover"
+            ]
+        },
+        "company_customer": "UBL VIETNAM",
+        "link": ""
+    },
+    {
+        "title": "Planogram Web App (Digital Twin)",
+        "start": "2026-08",
+        "end": "2026-08",
+        "description": "Planograms were being made in Canva. Every revision meant redoing most of the work, and there was nowhere that held the current shelf state of each store.<br><br>I built a planogram web app with three user roles, scoped to a footprint of 300+ stores across 20 retailers, with an expected volume of 5 to 10 planograms a month. The edit cycle is around 5x faster than Canva, measured on the trial version.<br><br>Saying the weak part plainly: as of my last working day (12 Aug 2026), the app was not in official production. Zero planograms had been run on it.<br><br>What happened next is the part worth reporting: on 24 Aug 2026, twelve days after I left, a Trade Marketing colleague (the person who actually builds planograms) opened it on their own, asked for an Edit account, and started planning to train two new staff on it.",
+        "skills": {
+            "technical": [
+                "Web Application Development",
+                "Data Modeling",
+                "Role-Based Access Control",
+                "Vercel Deployment"
+            ],
+            "soft": [
+                "Product Thinking",
+                "Prototyping"
+            ]
+        },
+        "company_customer": "UBL VIETNAM",
+        "link": "https://ubl-digital-twin.vercel.app"
+    },
+    {
+        "title": "Sales Analysis Report for Planogram and Assortment Decisions",
+        "start": "2026-07",
+        "end": "2026-07",
+        "description": "The company needed to know what to stock, where, and for which supermarket chain, but sales data only existed at the level of scattered individual customer accounts.<br><br>I built a 7-sheet report in 5 working days, covering over 10,000 SKUs (about 4,000 of them Active) and nearly 300 customer accounts.<br><br>The most valuable part was creating a customer_group layer that did not exist in the company: grouping nearly 300 customer accounts into about 20 groups, which made it possible to read sales both at the level of a single supermarket and at the level of a whole chain.<br><br>I measured before choosing: three ways of computing ABCD were compared. 13 minutes computing inside the file, 4 minutes 30 seconds splitting it into a separate file and importing the result, 6 minutes pushing it into dim_itemList. I chose the 4 minute 30 second option.",
+        "skills": {
+            "technical": [
+                "Microsoft Power Query",
+                "Data Modeling",
+                "ABC Analysis",
+                "Performance Tuning",
+                "Retail Analytics"
+            ],
+            "soft": [
+                "Requirement Framing",
+                "Trade-off Analysis"
+            ]
+        },
+        "company_customer": "UBL VIETNAM",
+        "link": ""
+    },
+    {
+        "title": "Operations Manual - Handover Documentation",
+        "start": "2026-06",
+        "end": "2026-07",
+        "description": "Before leaving the company, I wrote down everything I was operating, so that it would not walk out of the door with me.<br><br>46 markdown files and 11 canvases across 8 folders, written in 7 working days. Nobody asked for this. I gave 60 days notice when the law only required 30, specifically to have time to do it.<br><br>On my last day I trained 3 people by pointing at the documentation instead of explaining verbally.<br><br>Verified afterwards: 38 days after my final working day, a former colleague asked about an old task and was still answered with a link into this manual.",
+        "skills": {
+            "technical": [
+                "Technical Documentation",
+                "Knowledge Management",
+                "Process Mapping"
+            ],
+            "soft": [
+                "Handover",
+                "Training",
+                "Ownership"
+            ]
+        },
+        "company_customer": "ACE HOME CENTER VIETNAM",
+        "link": ""
+    },
+    {
+        "title": "Operational Inventory Audit App with Barcode Scanning (No-Code)",
+        "start": "2026-01",
+        "end": "2026-01",
+        "description": "Barcodes in Dynamics 365 Business Central did not match the physical stock on the shelves, and no company-wide audit had been done in over 2 years.<br><br>I built a barcode scanning app on AppSheet so store staff could check items directly at the shelf without any specialised hardware.<br><br>Result: a real audit of 44,573 SKUs across 5 stores in Ho Chi Minh City, finding and correcting around 200 barcodes that existed physically but were missing or wrong in the system.<br><br>The board approved a company-wide rollout off a single demo, and assigned the Operations team to work with me directly.",
+        "skills": {
+            "technical": [
+                "AppSheet",
+                "No-Code Development",
+                "Data Quality",
+                "Dynamics 365 Business Central"
+            ],
+            "soft": [
+                "Stakeholder Management",
+                "Prototyping"
+            ]
+        },
+        "company_customer": "ACE HOME CENTER VIETNAM",
+        "link": "https://github.com/tramdangtai/barcode-inventory-audit-app"
+    },
+    {
+        "title": "Lightweight Data Platform on SharePoint",
+        "start": "2025-10",
+        "end": "2025-12",
+        "description": "All of the Merchandise team's data lived in personal OneDrive, tied to local file paths, so it could not really be shared. The ABC Replenishment Local report took over 45 minutes to refresh.<br><br>I moved everything onto SharePoint and split it into four layers: raw, curated, aggregated and reference. This was an architecture decision, not a change of storage location: each layer has one responsibility, and a lower layer is not allowed to know what the layer above does with it.<br><br>Measured on the same refresh button in the same file: over 45 minutes, down to under 10 minutes after layering, then down to under 5 minutes by refreshing through Excel in the browser instead of local Excel.<br><br>Nobody asked for this work. I researched it and did it myself.",
+        "skills": {
+            "technical": [
+                "Data Platform Design",
+                "Data Modeling",
+                "ETL",
+                "SharePoint",
+                "Microsoft Power Query",
+                "Performance Tuning"
+            ],
+            "soft": [
+                "Systems Thinking",
+                "Self-Directed Work"
+            ]
+        },
+        "company_customer": "ACE HOME CENTER VIETNAM",
+        "link": "https://github.com/tramdangtai/lightweight-data-platform-sharepoint"
+    },
+    {
+        "title": "Local Data Repository for Merchandise Insights",
+        "start": "2025-09",
+        "end": "2025-09",
+        "description": "After successfully building the Centralized Import Data Repository for imported goods, I realised the internal data system was still incomplete: why have an Import Database and no Local Database?<br><br>Each database serves its own purpose, but to keep the logic and data structure consistent across the Merchandise department, I decided to build a Local Database as well: a place to store, manage and share all data relating to domestic goods.<br><br>The goal was to give Local Buyers autonomy, so they could look up information themselves (Item Status, Vendor Status, Vendor Commission and so on) without waiting for me, while also creating a historical record that could be analysed for long-term trends.<br><br>The real problem was not dirty data. It was that this data was not recorded anywhere at all: it lived in one Buyer's memory.",
+        "skills": {
+            "technical": [
+                "Data Structures",
+                "Data Management"
+            ],
+            "soft": [
+                "Communication",
+                "Documentation"
+            ]
+        },
+        "company_customer": "ACE HOME CENTER VIETNAM",
+        "link": "https://github.com/tramdangtai/local-data-repository"
+    },
+    {
+        "title": "Local Replenishment System - Data-Driven Purchasing Optimization",
+        "start": "2025-05",
+        "end": "2025-09",
+        "description": "\"From instinct to data, from reacting to planning ahead.\"<br>This is one of the projects I am most attached to, because it did not just solve a technical problem. It changed how the Merchandise department thought about purchasing decisions.<br><br>Before this, domestic purchasing ran on each Buyer's personal experience, usually on a simple rule:<br><br>\"Sold 10, buy 10 back.\"<br><br>That works with a few stores, but as the chain grew it exposed two problems:<br><br>Stockouts on fast-moving SKUs, so sales opportunities were lost.<br>High inventory on slow-moving SKUs, so capital sat trapped in stock.<br><br>On top of that, purchasing decisions had no evidence behind them. The Merchandise manager could not verify what basis a Purchase Order had been raised on, or whether the decision was actually sound.<br><br>The system ran daily for 6 stores and over 40 vendors, stayed alive for 14 months across 3 different Buyers, and was on the formal handover list when I left.",
+        "skills": {
+            "technical": [
+                "Excel Pivot",
+                "Data Analysis",
+                "Microsoft Power Query",
+                "Pivot Tables",
+                "Folder Structure Optimization",
+                "Power Pivot"
+            ],
+            "soft": [
+                "Business Process Improvement"
+            ]
+        },
+        "company_customer": "ACE HOME CENTER VIETNAM",
+        "link": "https://github.com/tramdangtai/local-replenishment-system"
+    },
+    {
+        "title": "Collaborative Import Workflow Optimization",
+        "start": "2025-07",
+        "end": "2025-07",
+        "description": "In the import process, the Merchandise department has to supply a lot of data to Logistics. The way that data was handled had three serious problems:<br><br>1. No shared workspace. Each person processed data independently, which caused duplication and wasted time.<br>2. Uneven Excel skills. Manually consolidating Commercial Invoices produced errors, especially with duplicated SKUs.<br>3. No visibility of progress. Management could not tell how far the work had got, because there was no common system.<br><br>This project rebuilt the whole thing into one shared workspace with a standard table template and clear ownership of each part. Throughput rose roughly 3x and errors dropped to nearly zero.<br><br>It was then improved three more times based on real feedback. The last round split one large table into several smaller ones by stage of work, turning the data structure itself into a progress tracker without adding any new system.",
+        "skills": {
+            "technical": [
+                "Data Management"
+            ],
+            "soft": [
+                "Workflow Optimization",
+                "Requirements Gathering",
+                "Communication"
+            ]
+        },
+        "company_customer": "ACE HOME CENTER VIETNAM",
+        "link": "https://github.com/tramdangtai/collaborative-import-workflow"
+    },
+    {
+        "title": "3PL Inventory Optimization & Store Reallocation Report",
+        "start": "2025-07",
+        "end": "2025-07",
+        "description": "The company used a 3PL provider to warehouse imported goods. As SKU count and order volume grew, goods were not being allocated out to stores thoroughly enough, so stock sat at the 3PL warehouse or came back from stores to the 3PL, which cost real money in storage fees.<br><br>There was also no central report showing how much stock was actually sitting at the 3PL, which SKUs were selling fast or slow at each store, or what action to take.<br><br>Scope: 14,441 imported SKUs held at a 3PL warehouse in Binh Duong, distributed to 5 stores in Ho Chi Minh City plus 1 in Da Nang. Estimated 3PL storage cost was around 100 million VND a month, so every day stock sat there was money.<br><br>The report produces a Stock Status (Low, In, Out, Over Stock) and an Action Recommendation covering 4 concrete actions, so the reader sees what to do rather than having to work it out. Built as a custom M function taking a store code as a parameter, with output split per sheet so each store manager only sees what they can act on. Da Nang has its own logic because of the geographic constraint.<br><br>Stated honestly: the actual cost saved was never measured.",
+        "skills": {
+            "technical": [
+                "Inventory Analysis",
+                "Data Analysis",
+                "Microsoft Power Query",
+                "Pivot Tables"
+            ],
+            "soft": [
+                "Data-driven Decision Making",
+                "Supply Chain Optimization"
+            ]
+        },
+        "company_customer": "ACE HOME CENTER VIETNAM",
+        "link": "https://github.com/tramdangtai/3pl-inventory-optimization"
+    },
+    {
+        "title": "Dead Stock Indicator",
+        "start": "2025-07",
+        "end": "2025-07",
+        "description": "The company had no shared definition of dead stock. Everyone understood it differently, so nobody could put a number on the table to discuss.<br><br>I built a Dead Stock indicator with explicit classification rules, handling the case where an SKU had been replaced by another code (replacement record mapping in Power Query).<br><br>Result: around 1,200 SKUs identified as dead stock, worth roughly 3.1 billion VND of inventory value. It was the first time that number existed to be brought into a meeting.",
+        "skills": {
+            "technical": [
+                "Microsoft Power Query",
+                "Data Modeling",
+                "Business Rule Design",
+                "Inventory Analytics"
+            ],
+            "soft": [
+                "Problem Definition"
+            ]
+        },
+        "company_customer": "ACE HOME CENTER VIETNAM",
+        "link": "https://github.com/tramdangtai/real-world-data-problems"
+    },
+    {
+        "title": "International Purchasing Insights Report",
+        "start": "2025-06",
+        "end": "2025-07",
+        "description": "International purchasing in the Merchandise department was based only on the general Sales Report, which was not specific to imported goods.<br><br>That made analysis hard, because the dimensions that matter for imports were missing: item type, vendor, brand, SKU status, and the block purchasing list.<br><br>This report was built to:<br><br>Bring all data relating to imported SKUs into one place.<br>Provide the quantitative and qualitative measures needed to make international purchasing decisions accurately and ahead of time.<br>Allow flexible analysis across time, brand, vendor, category and SKU status.<br><br>It computes Forecast Options in DAX across 3 horizons (4, 6 and 9 months), a Suggested Order Quantity, and automatically removes SKUs on the Block Purchasing list from the suggestions. Each cycle covers 200 to 500 suggested SKUs, running every 2 to 3 months.",
+        "skills": {
+            "technical": [
+                "Data Management",
+                "Data Analysis",
+                "Data Modeling",
+                "Data Preparation",
+                "Microsoft Power Query",
+                "Pivot Tables"
+            ],
+            "soft": [
+                "Data-driven Decision Making"
+            ]
+        },
+        "company_customer": "ACE HOME CENTER VIETNAM",
+        "link": "https://github.com/tramdangtai/international-purchasing-report"
+    },
+    {
+        "title": "Centralized Import Data Repository for Logistic Efficiency",
+        "start": "2025-06",
+        "end": "2025-06",
+        "description": "In the import process, Logistics needs information such as MSDS, material, dimensions, HS code, tax, hazmat and product name in order to clear customs and handle related paperwork.<br><br>None of it was stored centrally. Every shipment, the Merchandise department had to research and supply the information from scratch, even for an SKU that had been imported before. That wasted time and people, and increased the risk of errors.<br><br>This project built a centralised Import Database to manage and reuse all imported product information. Turnaround for a previously imported SKU went from hours to minutes.<br><br>Later, a second branch was added to track HS codes per import occurrence rather than per SKU, which is a different grain from the rest of the repository.",
+        "skills": {
+            "technical": [
+                "Data Management",
+                "Data Structures",
+                "Data Collection",
+                "Data Storage",
+                "Microsoft Power Query",
+                "ETL"
+            ],
+            "soft": [
+                "Team Communication",
+                "Requirement Gathering",
+                "Process Optimization"
+            ]
+        },
+        "company_customer": "ACE HOME CENTER VIETNAM",
+        "link": "https://github.com/tramdangtai/import-data-repository"
+    },
+    {
+        "title": "Automating Monthly Stock Value Report",
+        "start": "2025-04",
+        "end": "2025-05",
+        "description": "The Merchandise department needed to track Stock Value monthly at several levels:<br><br>- Item type (Import, Outright, Consign)<br>- Category<br>- Vendor<br><br>But cost price, inventory, item type and category were scattered across different files. On top of that, the daily inventory download was very large (tens of thousands of SKUs across multiple stores), which made consolidating and computing Stock Value by hand slow, error-prone and inconsistent.<br><br>This was the first Stock Value report the company ever had. Later the cadence changed from monthly to daily because the Director kept asking for today's number, and the fix was to redesign the grain: show by month, but for the current month show up to today.<br><br>A tuning round using Table.Buffer, List.Buffer and nested tables took the file from 40 MB to under 16 MB (down 60%) and load time from over 15 minutes to under 2 minutes (about 7x faster). Fifteen months later it was still in the group of 4 reports that had to be refreshed before 9:15 every morning.",
+        "skills": {
+            "technical": [
+                "Microsoft Power Query",
+                "Pivot Tables",
+                "Business Reporting",
+                "Data Modeling",
+                "Excel Pivot"
+            ],
+            "soft": [
+                "Performance Optimization"
+            ]
+        },
+        "company_customer": "ACE HOME CENTER VIETNAM",
+        "link": "https://github.com/tramdangtai/stock-value-automation"
+    },
+    {
+        "title": "Automating Product Data Collection from Internal Website",
+        "start": "2025-01",
+        "end": "2025-03",
+        "description": "When a new import order came in, the Merchandise department needed detailed product information quickly (name, description, material, dimensions) to support Logistics with customs declarations and extra label printing. That information sat on the company's internal website, and copying it by hand for each product was slow, especially when an order could run to hundreds or thousands of item codes.<br><br>I automated the collection with Python and Selenium for a large US import order of around 1,000 SKUs. Opening each one by hand took 3 to 5 minutes including waiting for the site and re-authenticating when it went down, which is the equivalent of 50 to 83 hours of manual work.<br><br>I split it into 5 to 10 batches of 100 to 200 SKUs, both to quality-check each round and to limit the damage if something broke, and wrote to CSV immediately after every SKU rather than waiting for the loop to finish.<br><br>After this order, smaller US orders were done by hand against the already-scraped data. That was a deliberate decision, not an abandoned project.",
+        "skills": {
+            "technical": [
+                "Python",
+                "Selenium",
+                "Pandas"
+            ],
+            "soft": [
+                "Process Automation"
+            ]
+        },
+        "company_customer": "ACE HOME CENTER VIETNAM",
+        "link": "https://github.com/tramdangtai/internal-web-data-automation"
+    },
+    {
+        "title": "Optimizing Sales Report Performance",
+        "start": "2024-11",
+        "end": "2024-12",
+        "description": "The weekly sales report was built by processing raw data of hundreds of thousands of rows through manual copy-paste and basic Excel formulas.<br><br>That made the file very heavy (over 150 MB), slow to load, hard to update with new data, and full of opportunities for manual error.<br><br>I rebuilt it as a parameterised Power Query pipeline. This was the first time I separated the source data from the report file into two distinct things, and mixing those two was exactly why the file was so heavy: size went from over 150 MB to under 26 MB, a reduction of about 83%. Updating a new period went from re-doing the copy-paste to changing a Parameter and hitting Refresh.<br><br>This was the first Power Query report I built at ACE, 3 months after joining, and it was still alive 20 months later: in July 2026 the Sales Report was one of 4 reports that had to be refreshed before 9:15 every morning.",
+        "skills": {
+            "technical": [
+                "Microsoft Power Query",
+                "Pivot Tables",
+                "ETL",
+                "Parameter & Data Connection Management"
+            ],
+            "soft": [
+                "Workflow Optimization"
+            ]
+        },
+        "company_customer": "ACE HOME CENTER VIETNAM",
+        "link": "https://github.com/tramdangtai/sales-report-optimization"
+    },
+    {
+        "title": "Automating Data Input Workflow to Improve Accuracy & Efficiency",
+        "start": "2024-10",
+        "end": "2024-11",
+        "description": "Creating a new SKU meant typing the same information into several different Excel templates to send to IT. It was slow, error-prone and inconsistent, and each template had its own format and business rules.<br><br>I built a central Excel file with a VBA macro that fills every required template from one input, in a single click, while checking the information is complete and correct.<br><br>Time per SKU batch went from over 20 minutes to under 2 minutes, and the entire class of retyping errors disappeared. Three separate goods flows (Import, Local Outright, Local Consignment) each have their own template set.<br><br>Scale of the work it served: over 2,900 new SKUs created between early 2025 and June 2026, about 18 months. Real adoption was 2 of the 3 people on the team. The tool was published to the MerchandiseTeam SharePoint site with its own per-machine setup guide, and was still in the Operations Manual at handover in July 2026.",
+        "skills": {
+            "technical": [
+                "VBA Excel",
+                "Excel Automation",
+                "Microsoft Excel Macros"
+            ],
+            "soft": [
+                "Process Automation"
+            ]
+        },
+        "company_customer": "ACE HOME CENTER VIETNAM",
+        "link": "https://github.com/tramdangtai/data-entry-automation"
+    }
+]
