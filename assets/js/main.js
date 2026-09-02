@@ -37,10 +37,10 @@ function renderProjects(projects) {
 <hr>
 <p>${p.description}</p>
 <hr>
-<p><strong>Technical:</strong> ${p.skills.technical.join(', ')}</p>
-<p><strong>Soft Skills:</strong> ${p.skills.soft.join(', ')}</p>
+<p><strong>Technical:</strong> ${(p.skills?.technical || []).join(', ')}</p>
+<p><strong>Soft Skills:</strong> ${(p.skills?.soft || []).join(', ')}</p>
 <p><strong>Company/Customer:</strong> ${p.company_customer}</p>
-<p><a href="${p.link}" target="_blank">View Project Repo/ Detail</a></p>
+${p.link ? `<p><a href="${p.link}" target="_blank" rel="noopener">View Project Repo/ Detail</a></p>` : `<p class="no-link">Nội bộ công ty, không có bản công khai</p>`}
 </div>
 `).join('');
 }

@@ -33,6 +33,11 @@ border-radius: 6px;
 box-shadow: 0 0 5px rgba(0,0,0,0.2);
 }
 
+.project-card .no-link {
+color: #6b7280;
+font-style: italic;
+}
+
 
 /* CONTACT SECTION - START */
 /* Wrap */
