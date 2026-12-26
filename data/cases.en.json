@@ -1,0 +1,58 @@
+[
+  {
+    "id": "split-formula-table",
+    "tool": "Power Query",
+    "title": "Splitting a formula table into input and query",
+    "summary": "Why Refresh All needed two runs, and the pattern that brings it down to one.",
+    "link": "https://github.com/tramdangtai/real-world-data-problems/tree/main/02-power-query/split-formula-table-into-input-and-query"
+  },
+  {
+    "id": "latest-file-sharepoint",
+    "tool": "Power Query",
+    "title": "Picking the latest file from SharePoint folders",
+    "summary": "Walk to the right company and year folder, then take the newest file by the date in its name.",
+    "link": "https://github.com/tramdangtai/real-world-data-problems/tree/main/02-power-query/dynamic-latest-file-sharepoint-power-query"
+  },
+  {
+    "id": "year-file-filter",
+    "tool": "Power Query",
+    "title": "Loading only the most recent years of files",
+    "summary": "Fewer table steps: filter files by year before reading what is inside them.",
+    "link": "https://github.com/tramdangtai/real-world-data-problems/tree/main/02-power-query/optimizing-year-based-file-filtering-in-power-query"
+  },
+  {
+    "id": "sku-replace-mapping",
+    "tool": "Power Query",
+    "title": "Carrying sales history from an old SKU to its replacement",
+    "summary": "A record used as a lookup dictionary, instead of merge, expand and rename.",
+    "link": "https://github.com/tramdangtai/real-world-data-problems/tree/main/02-power-query/sku-replace-record-mapping-power-query"
+  },
+  {
+    "id": "year-month-filter",
+    "tool": "Power Query",
+    "title": "Filtering files by year and month",
+    "summary": "Read only this month and last month, and fix the January case that went to month zero.",
+    "link": "https://github.com/tramdangtai/real-world-data-problems/tree/main/02-power-query/dynamic-file-filtering-by-year-month"
+  },
+  {
+    "id": "latest-value-by-group",
+    "tool": "Power Query",
+    "title": "Taking the latest value within each group",
+    "summary": "Sort and remove duplicates looks right and sometimes is not. Correct first, fast second.",
+    "link": "https://github.com/tramdangtai/real-world-data-problems/tree/main/02-power-query/latest-value-by-group"
+  },
+  {
+    "id": "kpi-chart",
+    "tool": "Excel",
+    "title": "A KPI chart in Excel: actual against target",
+    "summary": "One printable chart showing whether the target was met, the gap, and the percentage.",
+    "link": "https://github.com/tramdangtai/real-world-data-problems/tree/main/01-excel/kpi-chart-in-excel-actual-vs-target"
+  },
+  {
+    "id": "cumulative-sales",
+    "tool": "Excel",
+    "title": "Cumulative sales without changing the data layout",
+    "summary": "Data laid out sideways, one cell to work in, and logic you can explain to someone else.",
+    "link": "https://github.com/tramdangtai/real-world-data-problems/tree/main/01-excel/dynamic-cumulative-sales"
+  }
+]

@@ -7,7 +7,8 @@
         "skills": [
             "E-commerce Optimization",
             "E-commerce SEO"
-        ]
+        ],
+        "portfolio_pdf": false
     },
     {
         "title": "Google Sheets - The Comprehensive Masterclass",
@@ -29,7 +30,8 @@
         "skills": [
             "Canva",
             "Visual Communication"
-        ]
+        ],
+        "portfolio_pdf": false
     },
     {
         "title": "Practical SQL",
@@ -116,6 +118,61 @@
             "Data Management",
             "Mobile App Development (No-Code)"
         ]
+    },
+    {
+        "title": "SQL for Analysis",
+        "provider": "LinkedIn Learning",
+        "date": "2026-08-29",
+        "url": "https://www.linkedin.com/learning/certificates/b99a3948f76da0f7e805831ba7a795927aeb5214e8a4ec01290b2f6783a1b438",
+        "skills": [
+            "SQL",
+            "Data Analysis",
+            "SQL Transactions"
+        ]
+    },
+    {
+        "title": "From Excel to SQL",
+        "provider": "LinkedIn Learning",
+        "date": "2026-08-30",
+        "url": "https://www.linkedin.com/learning/certificates/24f577297afd9892536769097527415569e35a516ca53ff641bac5cdfde9229a",
+        "skills": [
+            "SQL",
+            "Microsoft Excel",
+            "Data Querying"
+        ]
+    },
+    {
+        "title": "Guided Lab: AI-Assisted SQL",
+        "provider": "LinkedIn Learning",
+        "date": "2026-08-30",
+        "url": "https://www.linkedin.com/learning/certificates/7545dbe9ccfafc9e4c26d1be615f7557708cb61e1db201413e1e1a8e2b30d83a",
+        "skills": [
+            "SQL",
+            "AI-Assisted Development",
+            "Query Writing"
+        ]
+    },
+    {
+        "title": "Excel: Working Together with Power Query and Power Pivot",
+        "provider": "LinkedIn Learning",
+        "date": "2026-08-30",
+        "url": "https://www.linkedin.com/learning/certificates/801285e13cd7a88418d5fbdf9ce664af7cf973bc90d35222e8328aa9e6af8bc6",
+        "skills": [
+            "Microsoft Power Query",
+            "Power Pivot",
+            "Data Modeling",
+            "Extract, Transform, Load (ETL)"
+        ]
+    },
+    {
+        "title": "Excel Productivity Tips: Work Faster with Shortcuts, Formulas, and AI",
+        "provider": "LinkedIn Learning",
+        "date": "2026-08-31",
+        "url": "https://www.linkedin.com/learning/certificates/e2ba948bc219c05cf59001ba2da55cc3b7e027e4e5ab351708001fa3d4a0e212",
+        "skills": [
+            "Microsoft Excel",
+            "Productivity",
+            "AI-Assisted Work"
+        ]
     }
-
 ]

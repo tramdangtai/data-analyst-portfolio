@@ -1,340 +1,716 @@
 [
-    {
-        "title": "Tự động chèn ảnh sản phẩm vào file đề xuất khuyến mãi",
-        "start": "2026-08",
-        "end": "2026-08",
-        "description": "File đề xuất khuyến mãi gửi cho khách phải có ảnh từng sản phẩm, và ảnh đang được chèn tay từng cái một.<br><br>Mình thay toàn bộ việc đó bằng một công thức: 429 SKU, từ khoảng 1,5 ngày công chèn tay xuống còn một lần tính.<br><br>Trước khi nghỉ, mình bàn giao lại bảng phủ toàn bộ 11.906 item để phần còn lại dùng tiếp được.<br><br>Nói rõ giới hạn: bảng phủ toàn bộ này chưa kịp vận hành thật trước ngày mình đi.",
-        "skills": {
-            "technical": [
-                "Microsoft Excel",
-                "Excel Automation",
-                "Image Handling",
-                "Data Preparation"
-            ],
-            "soft": [
-                "Process Automation",
-                "Handover"
-            ]
-        },
-        "company_customer": "UBL VIETNAM",
-        "link": ""
+  {
+    "id": "store-data-mart",
+    "title": "Gỡ rối một Data Mart cửa hàng viết bằng Excel và Power Query",
+    "company": "gg",
+    "area": "foundation",
+    "start": "2026-11",
+    "end": "2026-11",
+    "summary": "Gỡ các quan hệ chồng chéo trong file dữ liệu cửa hàng mà nhiều dự án khác cùng đọc.",
+    "metric": {
+      "value": "168.000",
+      "label": "công thức Excel gỡ về 0",
+      "basis": "đo trên file chính"
     },
-    {
-        "title": "Planogram Web App (Digital Twin)",
-        "start": "2026-08",
-        "end": "2026-08",
-        "description": "Planogram đang được làm bằng Canva, mỗi lần chỉnh là làm lại gần như từ đầu, và không có chỗ nào lưu lại trạng thái kệ hàng của từng store.<br><br>Mình build một web app quản lý planogram với 3 vai người dùng, cho phạm vi hơn 300 store thuộc 20 retailer, dự kiến 5 đến 10 planogram mỗi tháng. Vòng chỉnh sửa nhanh hơn khoảng 5 lần so với Canva, đo trên bản thử.<br><br>Nói thẳng phần chưa đạt: tới ngày làm việc cuối cùng (12/08/2026), app chưa vận hành chính thức, 0 planogram chạy thật.<br><br>Phần đáng kể là chuyện xảy ra sau đó: ngày 24/08/2026, tức 12 ngày sau khi mình đã nghỉ, một bạn Trade Marketing (người trực tiếp làm planogram) tự mở app ra dùng, tự xin thêm account quyền Edit, và đang tính train thêm 2 nhân viên mới.",
-        "skills": {
-            "technical": [
-                "Web Application Development",
-                "Data Modeling",
-                "Role-Based Access Control",
-                "Vercel Deployment"
-            ],
-            "soft": [
-                "Product Thinking",
-                "Prototyping"
-            ]
-        },
-        "company_customer": "UBL VIETNAM",
-        "link": "https://ubl-digital-twin.vercel.app"
+    "description": "Một Data Mart chứa thông tin toàn bộ cửa hàng, được Sales Forecast, Site Analysis và nhiều dự án khác cùng đọc. Khi mình nhận, file đã có hơn 168.000 công thức Excel.<br><br>Vấn đề không nằm ở số công thức, mà ở mối quan hệ chồng chéo giữa các table và query: bảng này chờ bảng kia, rồi vòng ngược về chính nó, nên không ai lần ra được sửa một chỗ thì vỡ chỗ nào.<br><br>Mình vẽ sơ đồ quan hệ trước, cắt vòng lặp tham chiếu, rồi tách từng table thành phần nhập tay và phần tính toán trong Power Query. Case công khai trên GitHub dùng dữ liệu giả, giữ đúng hình dạng của bài toán.",
+    "skills": {
+      "technical": [
+        "Microsoft Power Query",
+        "Data Modeling",
+        "Dependency Mapping",
+        "Performance Tuning"
+      ],
+      "soft": [
+        "Root Cause Analysis",
+        "Backward Compatibility"
+      ]
     },
-    {
-        "title": "Sales Analysis Report - Báo cáo cho quyết định planogram và chọn hàng",
-        "start": "2026-07",
-        "end": "2026-07",
-        "description": "Công ty cần biết nên bày hàng gì, ở đâu, cho chuỗi siêu thị nào, nhưng dữ liệu bán hàng chỉ có ở mức từng mã khách hàng rời rạc.<br><br>Mình dựng bộ báo cáo 7 sheet trong 5 ngày làm việc, phủ hơn 10.000 SKU (khoảng 4.000 SKU Active) và gần 300 customer_no.<br><br>Phần có giá trị nhất là tạo ra tầng phân loại customer_group chưa từng tồn tại ở công ty: gom gần 300 customer_no thành khoảng 20 nhóm, nhờ đó nhìn được doanh số vừa ở mức một siêu thị vừa ở mức cả chuỗi.<br><br>Có đo trước khi chọn: so 3 phương án tính ABCD, 13 phút khi tính trong file, 4 phút 30 giây khi tách ra file riêng rồi import kết quả, 6 phút khi nhét vào dim_itemList. Chọn phương án 4 phút 30 giây.",
-        "skills": {
-            "technical": [
-                "Microsoft Power Query",
-                "Data Modeling",
-                "ABC Analysis",
-                "Performance Tuning",
-                "Retail Analytics"
-            ],
-            "soft": [
-                "Requirement Framing",
-                "Trade-off Analysis"
-            ]
-        },
-        "company_customer": "UBL VIETNAM",
-        "link": ""
-    },
-    {
-        "title": "Operations Manual - Bộ tài liệu bàn giao cho người kế nhiệm",
-        "start": "2026-06",
-        "end": "2026-07",
-        "description": "Trước khi nghỉ việc, mình tự viết lại toàn bộ những gì mình đang vận hành, để nó không đi theo mình.<br><br>46 file .md và 11 canvas trong 8 folder, viết trong 7 ngày làm việc. Không ai yêu cầu. Mình báo nghỉ trước 60 ngày trong khi luật chỉ đòi 30, chính là để có thời gian làm việc này.<br><br>Ngày cuối, mình training 3 người bằng cách chỉ vào tài liệu thay vì nói miệng.<br><br>Kiểm chứng được: 38 ngày sau ngày làm việc cuối cùng, một đồng nghiệp hỏi lại việc cũ và vẫn được trả lời bằng một đường dẫn vào bộ tài liệu này.",
-        "skills": {
-            "technical": [
-                "Technical Documentation",
-                "Knowledge Management",
-                "Process Mapping"
-            ],
-            "soft": [
-                "Handover",
-                "Training",
-                "Ownership"
-            ]
-        },
-        "company_customer": "ACE HOME CENTER VIETNAM",
-        "link": ""
-    },
-    {
-        "title": "Operational Inventory Audit App with Barcode Scanning (No-Code)",
-        "start": "2026-01",
-        "end": "2026-01",
-        "description": "Barcode trên Dynamics 365 Business Central không khớp với hàng thật trên kệ, và hơn 2 năm chưa có đợt kiểm kê nào ở quy mô toàn hệ thống.<br><br>Mình build một app quét barcode trên AppSheet để nhân viên store đối chiếu trực tiếp tại kệ, không cần thiết bị chuyên dụng.<br><br>Kết quả: kiểm kê thật trên 44.573 SKU tại 5 store TP.HCM, phát hiện và cập nhật lại trên dưới 200 mã barcode tồn tại thực tế nhưng thiếu hoặc sai trên hệ thống.<br><br>BOD duyệt triển khai toàn công ty chỉ từ một bản demo, và giao team Vận hành làm việc trực tiếp cùng.",
-        "skills": {
-            "technical": [
-                "AppSheet",
-                "No-Code Development",
-                "Data Quality",
-                "Dynamics 365 Business Central"
-            ],
-            "soft": [
-                "Stakeholder Management",
-                "Prototyping"
-            ]
-        },
-        "company_customer": "ACE HOME CENTER VIETNAM",
-        "link": "https://github.com/tramdangtai/barcode-inventory-audit-app"
-    },
-    {
-        "title": "Lightweight Data Platform on SharePoint - Nền dữ liệu bốn tầng",
-        "start": "2025-10",
-        "end": "2025-12",
-        "description": "Toàn bộ dữ liệu của team Merchandise nằm trên OneDrive cá nhân, phụ thuộc local path nên không chia sẻ được. Báo cáo ABC Replenishment Local refresh mất hơn 45 phút.<br><br>Mình chuyển toàn bộ sang SharePoint và phân tầng theo bốn lớp: raw, curated, aggregated, reference. Đây là quyết định kiến trúc, không phải chuyện đổi chỗ lưu file: mỗi tầng có một trách nhiệm, và tầng dưới không được biết tầng trên dùng nó làm gì.<br><br>Kết quả đo trên cùng một nút refresh, cùng một file: hơn 45 phút xuống dưới 10 phút sau khi phân tầng, rồi xuống dưới 5 phút khi refresh bằng Excel trên browser thay vì Excel local.<br><br>Không ai yêu cầu việc này. Mình tự tìm hiểu và tự làm.",
-        "skills": {
-            "technical": [
-                "Data Platform Design",
-                "Data Modeling",
-                "ETL",
-                "SharePoint",
-                "Microsoft Power Query",
-                "Performance Tuning"
-            ],
-            "soft": [
-                "Systems Thinking",
-                "Self-Directed Work"
-            ]
-        },
-        "company_customer": "ACE HOME CENTER VIETNAM",
-        "link": "https://github.com/tramdangtai/lightweight-data-platform-sharepoint"
-    },
-    {
-        "title": "Local Data Repository for Merchandise Insights",
-        "start": "2025-09",
-        "end": "2025-09",
-        "description": "Sau khi xây dựng thành công Centralized Import Data Repository for Logistic Efficiency để lưu trữ dữ liệu hàng nhập khẩu, mình nhận ra rằng hệ thống dữ liệu nội bộ vẫn chưa đầy đủ: vì sao có Import Database mà không có Local Database?<br><br>Mặc dù mỗi database phục vụ mục đích riêng, nhưng để đảm bảo tính đồng bộ, thống nhất logic và cấu trúc dữ liệu trong phòng Merchandise, mình quyết định phát triển thêm Local Database, nơi lưu trữ, quản lý, và chia sẻ toàn bộ dữ liệu liên quan đến hàng hóa nội địa (Local).<br><br>Mục tiêu của dự án là trao quyền chủ động cho các Local Buyer, giúp họ tự tra cứu thông tin (như Item Status, Vendor Status, Vendor Commission…) mà không cần đợi mình cung cấp, đồng thời tạo ra nguồn dữ liệu lịch sử có thể phân tích xu hướng dài hạn.",
-        "skills": {
-            "technical": [
-                "Data Structures",
-                "Data Management"
-            ],
-            "soft": [
-                "Communication",
-                "Documentation"
-            ]
-        },
-        "company_customer": "ACE HOME CENTER VIETNAM",
-        "link": "https://github.com/tramdangtai/local-data-repository"
-    },
-    {
-        "title": "Local Replenishment System - Data-Driven Purchasing Optimization",
-        "start": "2025-05",
-        "end": "2025-09",
-        "description": "“Từ cảm tính sang dữ liệu, từ phản ứng sang chủ động.”<br>Đây là một trong những dự án mà tôi tâm đắc nhất, vì nó không chỉ giải quyết vấn đề kỹ thuật mà còn thay đổi cả tư duy vận hành của phòng Merchandise trong việc ra quyết định mua hàng.<br><br>Trước đây, việc mua hàng nội địa được thực hiện dựa vào kinh nghiệm cá nhân của Buyer, thường theo nguyên tắc đơn giản:<br><br>“Bán được 10 thì mua lại 10.”<br><br>Cách làm này tuy hiệu quả với ít cửa hàng, nhưng khi hệ thống mở rộng, nó bộc lộ hai vấn đề lớn:<br><br>Thiếu hàng cho SKU bán chạy, khiến cơ hội bán bị bỏ lỡ.<br>Tồn kho cao cho SKU bán chậm, gây ra vốn bị “kẹt” trong tồn kho.<br><br>Thêm vào đó, việc ra quyết định mua hàng hoàn toàn không có dữ liệu chứng minh. Quản lý phòng Merchandise không thể kiểm chứng được Purchase Order được tạo ra dựa trên cơ sở nào, và liệu quyết định đó có thực sự hợp lý hay không.",
-        "skills": {
-            "technical": [
-                "Excel Pivot",
-                "Data Analysis",
-                "Microsoft Power Query",
-                "Pivot Tables",
-                "Folder Structure Optimization",
-                "Power Pivot"
-            ],
-            "soft": [
-                "Business Process Improvement"
-            ]
-        },
-        "company_customer": "ACE HOME CENTER VIETNAM",
-        "link": "https://github.com/tramdangtai/local-replenishment-system"
-    },
-    {
-        "title": "Collaborative Import Workflow Optimization",
-        "start": "2025-07",
-        "end": "2025-07",
-        "description": "Trong quy trình nhập khẩu, phòng Merchandise cần cung cấp nhiều dữ liệu cho bộ phận Logistic.<br>Tuy nhiên, trước đây việc xử lý dữ liệu gặp nhiều vấn đề nghiêm trọng:<br><br>1. Thiếu nơi làm việc tập trung, mỗi thành viên xử lý dữ liệu độc lập, dẫn đến trùng lặp và tốn thời gian.<br>2. Hạn chế kỹ năng Excel, nhiều lỗi khi tổng hợp thủ công các Commercial Invoice, đặc biệt với SKU trùng lặp.<br>3. Thiếu khả năng theo dõi tiến độ, quản lý không thể biết dữ liệu đã được xử lý đến đâu, bởi không có hệ thống chung.<br><br>Dự án Collaborative Import Workflow Optimization được thực hiện để giải quyết triệt để các vấn đề trên, hướng tới một quy trình làm việc tập trung, nhanh chóng và minh bạch.",
-        "skills": {
-            "technical": [
-                "Data Management"
-            ],
-            "soft": [
-                "Workflow Optimization",
-                "Requirements Gathering",
-                "Communication"
-            ]
-        },
-        "company_customer": "ACE HOME CENTER VIETNAM",
-        "link": "https://github.com/tramdangtai/collaborative-import-workflow"
-    },
-    {
-        "title": "3PL Inventory Optimization & Store Reallocation Report",
-        "start": "2025-07",
-        "end": "2025-07",
-        "description": "Trong hoạt động vận hành hàng nhập khẩu, công ty sử dụng 3PL (Third-Party Logistics) để lưu trữ hàng hóa.<br>Tuy nhiên, khi số lượng SKU và đơn hàng tăng, việc phân bổ hàng hóa về cửa hàng không triệt để dẫn đến hàng tồn ở kho 3PL hoặc hàng hoàn trả từ cửa hàng về kho 3PL, gây tốn chi phí lưu trữ đáng kể.<br><br>Đồng thời, không có một báo cáo trung tâm nào giúp công ty theo dõi chính xác lượng hàng đang tồn ở 3PL, SKU nào đang bán chạy/chậm tại từng cửa hàng, hoặc xác định đâu là hành động cần thực hiện để tối ưu việc trưng bày và luân chuyển hàng hóa.",
-        "skills": {
-            "technical": [
-                "Inventory Analysis",
-                "Data Analysis",
-                "Microsoft Power Query",
-                "Pivot Tables"
-            ],
-            "soft": [
-                "Data-driven Decision Making",
-                "Supply Chain Optimization"
-            ]
-        },
-        "company_customer": "ACE HOME CENTER VIETNAM",
-        "link": "https://github.com/tramdangtai/3pl-inventory-optimization"
-    },
-    {
-        "title": "Dead Stock Indicator - Xây chỉ số nhận diện hàng tồn đọng",
-        "start": "2025-07",
-        "end": "2025-07",
-        "description": "Công ty không có định nghĩa chung nào cho hàng tồn đọng. Mỗi người hiểu một kiểu, nên không ai đưa ra được con số để bàn.<br><br>Mình xây chỉ số Dead Stock với luật phân loại rõ ràng, xử lý được cả trường hợp SKU đã bị thay thế bằng mã khác (mapping record thay thế trong Power Query).<br><br>Kết quả: chỉ ra khoảng 1.200 SKU tồn đọng, tương ứng khoảng 3,1 tỷ đồng giá trị tồn kho. Lần đầu tiên con số này tồn tại để đem ra họp.",
-        "skills": {
-            "technical": [
-                "Microsoft Power Query",
-                "Data Modeling",
-                "Business Rule Design",
-                "Inventory Analytics"
-            ],
-            "soft": [
-                "Problem Definition"
-            ]
-        },
-        "company_customer": "ACE HOME CENTER VIETNAM",
-        "link": "https://github.com/tramdangtai/real-world-data-problems"
-    },
-    {
-        "title": "International Purchasing Insights Report",
-        "start": "2025-06",
-        "end": "2025-07",
-        "description": "Trước đây, việc mua hàng Quốc tế của phòng Merchandise chỉ dựa trên file Sales Report tổng hợp, không chuyên biệt cho hàng nhập khẩu.<br>Điều này khiến việc phân tích trở nên khó khăn, thiếu các chỉ số đặc thù như: loại hàng, vendor, thương hiệu, trạng thái SKU, và thông tin “block purchasing”.<br><br>Để giải quyết vấn đề này, dự án “International Purchasing Insights Report” được thực hiện nhằm:<br><br>Tập trung toàn bộ dữ liệu liên quan đến SKU nhập khẩu.<br>Cung cấp các chỉ số định lượng & định tính cần thiết cho việc ra quyết định mua hàng quốc tế chính xác và chủ động.<br>Cho phép phân tích linh hoạt theo nhiều chiều: thời gian, thương hiệu, vendor, ngành hàng, trạng thái SKU.",
-        "skills": {
-            "technical": [
-                "Data Management",
-                "Data Analysis",
-                "Data Modeling",
-                "Data Preparation",
-                "Microsoft Power Query",
-                "Pivot Tables"
-            ],
-            "soft": [
-                "Data-driven Decision Making"
-            ]
-        },
-        "company_customer": "ACE HOME CENTER VIETNAM",
-        "link": "https://github.com/tramdangtai/international-purchasing-report"
-    },
-    {
-        "title": "Centralized Import Data Repository for Logistic Efficiency",
-        "start": "2025-06",
-        "end": "2025-06",
-        "description": "Trong quy trình nhập khẩu, bộ phận Logistic cần các thông tin quan trọng như MSDS, chất liệu, kích thước, HS code, thuế, hazmat, tên sản phẩm… để khai báo hải quan và xử lý các nghiệp vụ liên quan.<br>Trước đây, thông tin này không được lưu trữ tập trung, mỗi lần nhập hàng, bộ phận Merchandise phải cung cấp lại thông tin từ đầu, gây lãng phí thời gian, nhân lực và tăng nguy cơ sai sót.<br><br>Dự án này được thực hiện nhằm xây dựng một hệ thống dữ liệu tập trung (Import Database) để quản lý và tái sử dụng toàn bộ thông tin sản phẩm nhập khẩu, giúp quy trình làm việc giữa Merchandise và Logistic hiệu quả hơn.",
-        "skills": {
-            "technical": [
-                "Data Management",
-                "Data Structures",
-                "Data Collection",
-                "Data Storage",
-                "Microsoft Power Query",
-                "ETL"
-            ],
-            "soft": [
-                "Team Communication",
-                "Requirement Gathering",
-                "Process Optimization"
-            ]
-        },
-        "company_customer": "ACE HOME CENTER VIETNAM",
-        "link": "https://github.com/tramdangtai/import-data-repository"
-    },
-    {
-        "title": "Automating Monthly Stock Value Report",
-        "start": "2025-04",
-        "end": "2025-05",
-        "description": "Bộ phận Merchandise cần theo dõi Stock Value hàng tháng theo nhiều cấp độ:<br><br>- Loại hàng hóa (Import, Outright, Consign)<br>- Ngành hàng<br>- Nhà cung cấp (Vendor)<br><br>Tuy nhiên, các dữ liệu như giá cost, tồn kho, loại hàng, ngành hàng lại nằm rải rác ở nhiều file khác nhau.<br>Hơn nữa, dữ liệu tồn kho tải về hàng ngày rất lớn (với hàng chục nghìn SKU và nhiều cửa hàng), khiến việc tổng hợp và tính toán Stock Value thủ công trở nên mất nhiều thời gian, dễ lỗi, và không nhất quán.<br><br>Dự án này được thực hiện nhằm tự động hóa quy trình tổng hợp, làm sạch và tính toán Stock Value bằng Power Query và Pivot Table, giúp quản lý Merchandise có thể xem báo cáo nhanh chóng, chính xác, và dễ dàng mở rộng.",
-        "skills": {
-            "technical": [
-                "Microsoft Power Query",
-                "Pivot Tables",
-                "Business Reporting",
-                "Data Modeling",
-                "Excel Pivot"
-            ],
-            "soft": [
-                "Performance Optimization"
-            ]
-        },
-        "company_customer": "ACE HOME CENTER VIETNAM",
-        "link": "https://github.com/tramdangtai/stock-value-automation"
-    },
-    {
-        "title": "Automating Product Data Collection from Internal Website",
-        "start": "2025-01",
-        "end": "2025-03",
-        "description": "Khi có đơn hàng nhập khẩu mới, Phòng Merchandise cần nhanh chóng có thông tin chi tiết về sản phẩm (tên, mô tả, chất liệu, kích thước...) để hỗ trợ Logistic các bước như khai báo hải quan và in nhãn phụ. Tuy nhiên, các thông tin này hiện có sẵn trên website nội bộ của công ty, và việc copy thủ công từng sản phẩm là một quá trình tốn thời gian, đặc biệt khi số lượng sản phẩm có thể lên đến hàng trăm hoặc hàng nghìn mã hàng.<br><br>Dự án này được thực hiện nhằm tự động hóa quá trình thu thập dữ liệu từ website nội bộ, giúp tiết kiệm thời gian, giảm sai sót và cung cấp thông tin kịp thời cho các bộ phận liên quan.",
-        "skills": {
-            "technical": [
-                "Python",
-                "Selenium",
-                "Pandas"
-            ],
-            "soft": [
-                "Process Automation"
-            ]
-        },
-        "company_customer": "ACE HOME CENTER VIETNAM",
-        "link": "https://github.com/tramdangtai/internal-web-data-automation"
-    },
-    {
-        "title": "Optimizing Sales Report Performance",
-        "start": "2024-11",
-        "end": "2024-12",
-        "description": "Trong quá trình làm báo cáo bán hàng hàng tuần, nhóm thường phải xử lý dữ liệu thô với hàng trăm nghìn dòng bằng cách copy-paste thủ công và dùng các hàm Excel cơ bản để tính toán.<br>Điều này khiến file báo cáo trở nên rất nặng (trên 150MB), load chậm, khó cập nhật dữ liệu mới và tiềm ẩn nhiều sai sót do thao tác thủ công.<br><br>Dự án được thực hiện nhằm tối ưu quy trình tổng hợp và làm sạch dữ liệu, giảm dung lượng file, tự động hóa xử lý dữ liệu và tăng tốc độ cập nhật báo cáo bằng cách sử dụng Power Query và Pivot Table.",
-        "skills": {
-            "technical": [
-                "Microsoft Power Query",
-                "Pivot Tables",
-                "ETL",
-                "Parameter & Data Connection Management"
-            ],
-            "soft": [
-                "Workflow Optimization"
-            ]
-        },
-        "company_customer": "ACE HOME CENTER VIETNAM",
-        "link": "https://github.com/tramdangtai/sales-report-optimization"
-    },
-    {
-        "title": "Automating Data Input Workflow to Improve Accuracy & Efficiency",
-        "start": "2024-10",
-        "end": "2024-11",
-        "description": "Trong quá trình tạo SKU mới, team Merchandise phải nhập thông tin vào nhiều mẫu Excel khác nhau để gửi đến bộ phận IT. Quá trình này tốn nhiều thời gian, dễ sai sót và thiếu nhất quán. <br><br>Mình đã thiết kế một file excel giúp tự động hóa toàn bộ quy trình này - nhập dữ liệu vào các template cần thiết chỉ với 1 cú click, đồng thời kiểm soát thông tin đầy đủ và chính xác.<br><br>Giải pháp này hiện đang áp dụng cho nhóm, giúp giảm thời gian thao tác từ 20 phút xuống dưới 2 phút cho mỗi lần thực hiện quy trình, đảm bảo dữ liệu được điền chính xác 100% và sẵn sàng để IT xử lý.",
-        "skills": {
-            "technical": [
-                "VBA Excel",
-                "Excel Automation",
-                "Microsoft Excel Macros"
-            ],
-            "soft": [
-                "Process Automation"
-            ]
-        },
-        "company_customer": "ACE HOME CENTER VIETNAM",
-        "link": "https://github.com/tramdangtai/data-entry-automation"
+    "company_customer": "GOLDEN GATE RESTAURANT GROUP",
+    "link": "https://github.com/tramdangtai/real-world-data-problems/tree/main/02-power-query/split-formula-table-into-input-and-query",
+    "highlight": 1,
+    "deep_dive": {
+      "situation": "Data Mart này là nguồn dữ liệu cửa hàng chung cho dự báo doanh số, phân tích mặt bằng và nhiều dự án khác. File có hơn 168.000 công thức Excel, nhưng số công thức chỉ là triệu chứng. Bệnh là một kiểu quan hệ lặp đi lặp lại: một table vừa có cột người nhập, vừa có cột tra cứu vào kết quả của query, rồi một query khác lại đọc ngược chính table đó. Power Query không chờ Excel tính lại, nên Refresh All phải chạy hai lượt mới đúng, và không có lỗi nào báo khi quên lượt hai.",
+      "approach": "Mình vẽ sơ đồ quan hệ của mọi sheet, table và query trước khi sửa bất cứ gì. Sơ đồ cho thấy thứ tự gỡ là bị ép bởi phụ thuộc, không phải do mình chọn: cắt vòng lặp tham chiếu trước, rồi mới gỡ từng nút. Với mỗi cột, mình hỏi một câu: giá trị này chỉ con người biết, hay máy tính ra được? Con người biết thì ở lại table nhập tay, máy tính ra được thì chuyển vào Power Query. Khuôn đó dùng lại ba lần. Tên của 157 cột đầu ra được giữ nguyên, vì các dự án khác đọc file này theo tên cột.",
+      "results": [
+        [
+          "Công thức Excel trong file chính",
+          "hơn 168.000 về 0"
+        ],
+        [
+          "Số bước refresh cả hệ",
+          "5 còn 3"
+        ],
+        [
+          "Refresh All",
+          "dưới 1 phút 30 giây"
+        ],
+        [
+          "Cột đầu ra giữ nguyên tên",
+          "157"
+        ],
+        [
+          "Việc người dùng phía sau phải làm",
+          "đổi đường dẫn nguồn, không sửa gì khác"
+        ]
+      ],
+      "outcome": "Đọc table trong chính workbook không sai, đọc table có công thức mới sai. Nhìn ra được câu đó thì gỡ quan hệ trước, còn dung lượng và thời gian tự giảm theo.",
+      "limit": "Mình không bấm giờ Refresh All ngay ngày nhận file, nên thời gian trước khi sửa chỉ còn ghi là nhiều phút. Đó là phép so người dùng quan tâm nhất mà lại là phép so yếu nhất. Làm lại thì mình đo ngay ngày đầu."
     }
+  },
+  {
+    "id": "product-images",
+    "title": "Tự động chèn ảnh sản phẩm vào file đề xuất khuyến mãi",
+    "company": "ubl",
+    "area": "automation",
+    "start": "2026-08",
+    "end": "2026-08",
+    "summary": "Một công thức thay cho việc chèn tay từng tấm ảnh sản phẩm vào file đề xuất khuyến mãi.",
+    "metric": {
+      "value": "429 SKU",
+      "label": "thay khoảng 1,5 ngày công"
+    },
+    "description": "File đề xuất khuyến mãi gửi cho khách phải có ảnh từng sản phẩm, và ảnh đang được chèn tay từng cái một.<br><br>Mình thay toàn bộ việc đó bằng một công thức: 429 SKU, từ khoảng 1,5 ngày công chèn tay xuống còn một lần tính.<br><br>Trước khi nghỉ, mình bàn giao lại bảng phủ toàn bộ 11.906 item để phần còn lại dùng tiếp được.<br><br>Nói rõ giới hạn: bảng phủ toàn bộ này chưa kịp vận hành thật trước ngày mình đi.",
+    "skills": {
+      "technical": [
+        "Microsoft Excel",
+        "Excel Automation",
+        "Image Handling",
+        "Data Preparation"
+      ],
+      "soft": [
+        "Process Automation",
+        "Handover"
+      ]
+    },
+    "company_customer": "UBL VIETNAM",
+    "link": ""
+  },
+  {
+    "id": "planogram-web-app",
+    "title": "Web app vẽ planogram (Digital Twin)",
+    "company": "ubl",
+    "area": "app",
+    "start": "2026-08",
+    "end": "2026-08",
+    "summary": "Web app ba vai trò để vẽ và lưu planogram, thay cho việc sửa lại từng tấm hình trên Canva.",
+    "metric": {
+      "value": "Khoảng 5 lần",
+      "label": "nhanh hơn Canva, đo trên bản thử"
+    },
+    "description": "Planogram đang được làm bằng Canva, mỗi lần chỉnh là làm lại gần như từ đầu, và không có chỗ nào lưu lại trạng thái kệ hàng của từng store.<br><br>Mình build một web app quản lý planogram với 3 vai người dùng, cho phạm vi hơn 300 store thuộc 20 retailer, dự kiến 5 đến 10 planogram mỗi tháng. Vòng chỉnh sửa nhanh hơn khoảng 5 lần so với Canva, đo trên bản thử.<br><br>Nói rõ phần chưa đạt: tới ngày làm việc cuối cùng (12/08/2026), app chưa vận hành chính thức, 0 planogram chạy thật.<br><br>Phần đáng kể là chuyện xảy ra sau đó: ngày 24/08/2026, tức 12 ngày sau khi mình đã nghỉ, một bạn Trade Marketing (người trực tiếp làm planogram) tự mở app ra dùng, tự xin thêm account quyền Edit, và đang tính train thêm 2 nhân viên mới.",
+    "skills": {
+      "technical": [
+        "Web Application Development",
+        "Data Modeling",
+        "Role-Based Access Control",
+        "Vercel Deployment"
+      ],
+      "soft": [
+        "Product Thinking",
+        "Prototyping"
+      ]
+    },
+    "company_customer": "UBL VIETNAM",
+    "link": "https://ubl-digital-twin.vercel.app"
+  },
+  {
+    "id": "sales-analysis-report",
+    "title": "Báo cáo doanh số cho quyết định planogram và chọn hàng",
+    "company": "ubl",
+    "area": "report",
+    "start": "2026-07",
+    "end": "2026-07",
+    "summary": "Báo cáo bảy sheet cho biết nên bán gì, ở đâu, cho chuỗi siêu thị nào.",
+    "metric": {
+      "value": "Gần 300 thành 20",
+      "label": "khách hàng gom về nhóm chuỗi"
+    },
+    "description": "Công ty cần biết nên bày hàng gì, ở đâu, cho chuỗi siêu thị nào, nhưng dữ liệu bán hàng chỉ có ở mức từng mã khách hàng rời rạc.<br><br>Mình dựng bộ báo cáo 7 sheet trong 5 ngày làm việc, phủ hơn 10.000 SKU (khoảng 4.000 SKU Active) và gần 300 customer_no.<br><br>Phần có giá trị nhất là tạo ra tầng phân loại customer_group chưa từng tồn tại ở công ty: gom gần 300 customer_no thành khoảng 20 nhóm, nhờ đó nhìn được doanh số vừa ở mức một siêu thị vừa ở mức cả chuỗi.<br><br>Có đo trước khi chọn: so 3 phương án tính ABCD, 13 phút khi tính trong file, 4 phút 30 giây khi tách ra file riêng rồi import kết quả, 6 phút khi nhét vào dim_itemList. Chọn phương án 4 phút 30 giây.",
+    "skills": {
+      "technical": [
+        "Microsoft Power Query",
+        "Data Modeling",
+        "ABC Analysis",
+        "Performance Tuning",
+        "Retail Analytics"
+      ],
+      "soft": [
+        "Requirement Framing",
+        "Trade-off Analysis"
+      ]
+    },
+    "company_customer": "UBL VIETNAM",
+    "link": ""
+  },
+  {
+    "id": "operations-manual",
+    "title": "Operations Manual, bộ tài liệu bàn giao",
+    "company": "ace",
+    "area": "process",
+    "start": "2026-06",
+    "end": "2026-07",
+    "summary": "Bộ tài liệu bàn giao viết ra trước khi nghỉ, để công việc không đi theo người.",
+    "metric": {
+      "value": "38 ngày",
+      "label": "sau khi nghỉ vẫn còn dùng",
+      "basis": "46 file, viết trong 7 ngày"
+    },
+    "description": "Trước khi nghỉ việc, mình tự viết lại toàn bộ những gì mình đang vận hành, để nó không đi theo mình.<br><br>46 file .md và 11 canvas trong 8 folder, viết trong 7 ngày làm việc. Không ai yêu cầu. Mình báo nghỉ trước 60 ngày trong khi luật chỉ đòi 30, chính là để có thời gian làm việc này.<br><br>Ngày cuối, mình training 3 người bằng cách chỉ vào tài liệu thay vì nói miệng.<br><br>Kiểm chứng được: 38 ngày sau ngày làm việc cuối cùng, một đồng nghiệp hỏi lại việc cũ và vẫn được trả lời bằng một đường dẫn vào bộ tài liệu này.",
+    "skills": {
+      "technical": [
+        "Technical Documentation",
+        "Knowledge Management",
+        "Process Mapping"
+      ],
+      "soft": [
+        "Handover",
+        "Training",
+        "Ownership"
+      ]
+    },
+    "company_customer": "ACE HOME CENTER VIETNAM",
+    "link": "",
+    "highlight": 6,
+    "deep_dive": {
+      "situation": "Merchandise Data Analyst là một vị trí một người. Không ai làm cùng, không ai biết việc, và công ty không có data warehouse, không có team Data, không có Data Engineer. Mình báo nghỉ trước 60 ngày trong khi luật chỉ đòi 30.",
+      "approach": "Mình coi việc nghỉ của chính mình như một project, có kế hoạch viết ra, có ngày, có checkbox, chạy từ 01/06 tới 10/07. Không ai yêu cầu bộ tài liệu này. Mình viết vì lựa chọn còn lại là công việc dừng lại. Nó phủ daily checklist phải xong trước 9h15, bốn luồng ETL, tám báo cáo, quy trình tạo SKU, tem giá và label, và data platform bốn tầng trên SharePoint, viết theo hướng định nghĩa dữ liệu và luật nghiệp vụ chứ không phải liệt kê đầu việc của mình.",
+      "results": [
+        [
+          "Đã viết",
+          "46 file Markdown và 11 canvas, trong 8 folder"
+        ],
+        [
+          "Thời gian",
+          "7 ngày làm việc"
+        ],
+        [
+          "Số người được training ngày cuối",
+          "3"
+        ],
+        [
+          "Còn được dùng sau last day",
+          "38 ngày sau, một câu hỏi của đồng nghiệp cũ vẫn được trả lời bằng một đường dẫn vào bộ tài liệu"
+        ],
+        [
+          "Ai yêu cầu",
+          "không ai"
+        ]
+      ],
+      "outcome": "Ngày cuối mình training ba đồng nghiệp bằng cách chỉ vào tài liệu thay vì nói miệng, đó là cách duy nhất để biết tài liệu có dùng được không. Còn được dùng 38 ngày sau khi mình không còn liên lạc được nữa mới là phép thử thật.",
+      "limit": "Có những thứ không viết ra được, phải xử theo từng ca. Mình nói nó với tư cách người vừa viết xong 46 file, không phải để lấy cớ khỏi viết."
+    }
+  },
+  {
+    "id": "data-platform",
+    "title": "Nền dữ liệu bốn tầng trên SharePoint",
+    "company": "ace",
+    "area": "foundation",
+    "start": "2026-03",
+    "end": "2026-04",
+    "summary": "Nền dữ liệu bốn tầng trên SharePoint cho một chuỗi bán lẻ không có data warehouse.",
+    "metric": {
+      "value": "9 lần",
+      "label": "refresh nhanh hơn",
+      "basis": "hơn 45 xuống dưới 5 phút"
+    },
+    "description": "Toàn bộ dữ liệu của team Merchandise nằm trên OneDrive cá nhân, phụ thuộc local path nên không chia sẻ được. Báo cáo ABC Replenishment Local refresh mất hơn 45 phút.<br><br>Mình chuyển toàn bộ sang SharePoint và phân tầng theo bốn lớp: raw, curated, aggregated, reference. Đây là quyết định kiến trúc, không phải chuyện đổi chỗ lưu file: mỗi tầng có một trách nhiệm, và tầng dưới không được biết tầng trên dùng nó làm gì.<br><br>Kết quả đo trên cùng một nút refresh, cùng một file: hơn 45 phút xuống dưới 10 phút sau khi phân tầng, rồi xuống dưới 5 phút khi refresh bằng Excel trên browser thay vì Excel local.<br><br>Không ai yêu cầu việc này. Mình tự tìm hiểu và tự làm.",
+    "skills": {
+      "technical": [
+        "Data Platform Design",
+        "Data Modeling",
+        "ETL",
+        "SharePoint",
+        "Microsoft Power Query",
+        "Performance Tuning"
+      ],
+      "soft": [
+        "Systems Thinking",
+        "Self-Directed Work"
+      ]
+    },
+    "company_customer": "ACE HOME CENTER VIETNAM",
+    "link": "https://github.com/tramdangtai/lightweight-data-platform-sharepoint",
+    "highlight": 2,
+    "deep_dive": {
+      "situation": "Toàn bộ dữ liệu team Merchandise nằm trong tài khoản OneDrive cá nhân. Tài khoản của quản lý đã chạm giới hạn 1 TB, và nếu người đó nghỉ thì dữ liệu phòng ban đi theo tài khoản. Vấn đề sâu hơn là thứ không ai để ý: OneDrive mang tiếng lưu online, nhưng Power Query vẫn đọc bằng đường dẫn máy, nên báo cáo gửi cho đồng nghiệp là gãy. Dữ liệu trông như đang dùng chung, thực tế thì không. Và có một ràng buộc không gỡ được: công ty không có database, không dùng Azure, nên mọi giải pháp phải dựng bằng license đã có sẵn.",
+      "approach": "Mình đưa đúng ba ràng buộc đó vào công cụ AI để hỏi hướng đi, nhận đề xuất dùng SharePoint làm lightweight data platform, rồi tự triển khai. Mình tự chuyển dữ liệu, tự dựng Site, và tự cấp cùng duy trì quyền truy cập cho từng người trong phòng, vì công ty trước giờ chỉ dùng OneDrive nên không có tiền lệ nội bộ nào để dựa vào. Sau đó chia dữ liệu thành bốn tầng, mỗi tầng một trách nhiệm, tầng dưới không được biết tầng trên dùng nó làm gì: raw, curated, aggregated, và reference để trên SharePoint List. Khi refresh vẫn chậm, mình thử cùng một file bằng Excel trên browser và thấy nhanh hơn hẳn, rồi tìm ra giới hạn thật: Excel trên browser chạy tốt Power Query cộng Pivot Table nhưng lỗi với Power Pivot, Data Model và DAX. Thay vì ép một đường, mình tách hai đường refresh và ghi rõ báo cáo nào đi đường nào.",
+      "results": [
+        [
+          "Refresh ABC Replenishment Local lúc đầu",
+          "hơn 45 phút"
+        ],
+        [
+          "Sau khi phân bốn tầng trên SharePoint",
+          "dưới 10 phút"
+        ],
+        [
+          "Sau khi refresh bằng Excel trên browser",
+          "dưới 5 phút"
+        ],
+        [
+          "Số báo cáo refresh cùng lúc",
+          "từ 1 phải xếp hàng lên nhiều tab chạy song song"
+        ],
+        [
+          "Phụ thuộc đường dẫn máy",
+          "hết"
+        ]
+      ],
+      "outcome": "Phát hiện thứ hai đáng giá hơn phát hiện thứ nhất. Excel local chỉ refresh được một file tại một thời điểm, nên các báo cáo buổi sáng phải xếp hàng và mình phải ngồi đợi. Trên browser thì mỗi tab một file, bốn báo cáo buổi sáng chạy cùng lúc và mình vẫn làm việc khác được.",
+      "limit": "Ba mốc thời gian trên là ba thay đổi khác nhau cộng dồn, không phải một cải tiến duy nhất, và đo trên đúng một báo cáo chứ không phải trung bình của cả tám. Không ai yêu cầu việc này. Mình tự tìm hiểu và tự làm."
+    }
+  },
+  {
+    "id": "team-sharepoint",
+    "title": "Chuyển cả team từ OneDrive cá nhân sang SharePoint",
+    "company": "ace",
+    "area": "foundation",
+    "start": "2026-01",
+    "end": "2026-03",
+    "summary": "Đưa dữ liệu của cả phòng ra khỏi tài khoản cá nhân, về một chỗ làm việc chung.",
+    "metric": {
+      "value": "1 TB",
+      "label": "giới hạn OneDrive cá nhân đã chạm tới"
+    },
+    "description": "Dữ liệu của phòng Merchandise nằm rải trong OneDrive của từng người, chia sẻ qua Zalo và email. Folder chung tạm thời nằm trên một tài khoản đã chạm giới hạn 1 TB, và không ai theo dõi được tiến độ chung.<br><br>Mình chuyển toàn bộ dữ liệu sang một SharePoint Site, cấp quyền theo từng người, dùng SharePoint Lists để theo dõi việc, dựng quy trình duyệt file, trang chủ cho team và trang hướng dẫn sử dụng.<br><br>Đây là phần nền cho dự án bốn tầng làm ngay sau đó. Dự án này không có số đo trước và sau: mình chỉ ghi nhận được là bớt email và bớt hỏi nhau bằng tin nhắn.",
+    "skills": {
+      "technical": [
+        "SharePoint",
+        "SharePoint Lists",
+        "Access Management",
+        "Folder Structure Design"
+      ],
+      "soft": [
+        "Change Management",
+        "Documentation"
+      ]
+    },
+    "company_customer": "ACE HOME CENTER VIETNAM",
+    "link": "https://github.com/tramdangtai/onedrive-to-sharepoint-migration"
+  },
+  {
+    "id": "barcode-audit-app",
+    "title": "App kiểm kê bằng quét barcode (no-code)",
+    "company": "ace",
+    "area": "app",
+    "start": "2025-12",
+    "end": "2026-01",
+    "summary": "App quét barcode no-code, đối chiếu từng mã với hệ thống ngay lúc quét tại kệ.",
+    "metric": {
+      "value": "44.573",
+      "label": "SKU kiểm kê thật",
+      "basis": "tại 5 store TP.HCM"
+    },
+    "description": "Barcode trên Dynamics 365 Business Central không khớp với hàng thật trên kệ, và hơn 2 năm chưa có đợt kiểm kê nào ở quy mô toàn hệ thống.<br><br>Mình build một app quét barcode trên AppSheet để nhân viên store đối chiếu trực tiếp tại kệ, không cần thiết bị chuyên dụng.<br><br>Kết quả: kiểm kê thật trên 44.573 SKU tại 5 store TP.HCM, phát hiện và cập nhật lại trên dưới 200 mã barcode tồn tại thực tế nhưng thiếu hoặc sai trên hệ thống.<br><br>BOD duyệt triển khai toàn công ty chỉ từ một bản demo, và giao team Vận hành làm việc trực tiếp cùng.",
+    "skills": {
+      "technical": [
+        "AppSheet",
+        "No-Code Development",
+        "Data Quality",
+        "Dynamics 365 Business Central"
+      ],
+      "soft": [
+        "Stakeholder Management",
+        "Prototyping"
+      ]
+    },
+    "company_customer": "ACE HOME CENTER VIETNAM",
+    "link": "https://github.com/tramdangtai/barcode-inventory-audit-app",
+    "highlight": 5,
+    "deep_dive": {
+      "situation": "Store đã có sẵn máy quét cầm tay, nhưng máy quét chỉ ghi được mã barcode. Nó không đối chiếu được mã đó với hệ thống, nên không ai biết mã trên kệ có khớp với mã trên Dynamics 365 Business Central hay không. Công ty đã hơn 2 năm không kiểm kê ở quy mô đầy đủ.",
+      "approach": "Mình dựng một app no-code trên Google AppSheet, đối chiếu từng mã quét với master SKU ngay lúc quét, ở grain barcode x mã kệ x store x ngày. Mình giữ nguyên logic chặn quét trùng dù có đề nghị bỏ, vì mình xác định đây là luật nghiệp vụ về Display chứ không phải giới hạn kỹ thuật. Khi các store kiểm kê tuần tự cứ báo lại cùng những mã barcode đó, mình truy về nguyên nhân gốc là không có sync real-time giữa AppSheet và ERP, rồi dựng cơ chế check trùng chéo store thay vì sửa tay từng bản ghi.",
+      "results": [
+        [
+          "Số SKU kiểm kê thật",
+          "44.573"
+        ],
+        [
+          "Số store",
+          "5, toàn bộ ở TP.HCM"
+        ],
+        [
+          "Barcode sai hoặc thiếu, đã phát hiện và cập nhật lên ERP",
+          "trên dưới 200 mã"
+        ],
+        [
+          "Ban Giám đốc duyệt",
+          "từ đúng một bản demo chạy thật, không cần thuyết trình"
+        ],
+        [
+          "Quy mô so với tiền lệ",
+          "lần kiểm kê lớn nhất trong hơn 2 năm"
+        ]
+      ],
+      "outcome": "Nhân viên vẫn cầm đúng máy quét đó và làm đúng động tác cũ. Thứ duy nhất thay đổi là chuyện xảy ra phía sau cú quét. Mình nghĩ đó là lý do nó được nhận, thay vì bị chống.",
+      "limit": "Không có số trước để so sánh, vì công ty chưa từng kiểm kê ở quy mô này. App ngừng chạy sau khi mình nghỉ, không phải vì hỏng mà vì hết đợt kiểm kê, và vì mình chưa để lại ghi chú cách cập nhật barcode mới."
+    }
+  },
+  {
+    "id": "local-data-repository",
+    "title": "Kho dữ liệu hàng nội địa cho phòng Merchandise",
+    "company": "ace",
+    "area": "foundation",
+    "start": "2025-09",
+    "end": "2025-09",
+    "summary": "Trạng thái vendor, trạng thái mã hàng và hoa hồng: từ trí nhớ một người thành dữ liệu tra được.",
+    "metric": {
+      "value": "2 Buyer",
+      "label": "tự tra được, không phải hỏi"
+    },
+    "description": "Sau khi có kho dữ liệu cho hàng nhập khẩu, mình nhận ra hàng nội địa vẫn chưa có chỗ nào tương tự.<br><br>Vấn đề thật không phải dữ liệu bẩn. Trạng thái vendor, trạng thái mã hàng và mức hoa hồng không được ghi ở đâu cả: chúng nằm trong trí nhớ của một Buyer.<br><br>Mình dựng một kho dữ liệu nội địa cùng cấu trúc với kho nhập khẩu, để Buyer tự tra được mà không cần đợi mình, đồng thời có dữ liệu lịch sử để xem xu hướng dài hạn.",
+    "skills": {
+      "technical": [
+        "Data Structures",
+        "Data Management"
+      ],
+      "soft": [
+        "Communication",
+        "Documentation"
+      ]
+    },
+    "company_customer": "ACE HOME CENTER VIETNAM",
+    "link": "https://github.com/tramdangtai/local-data-repository"
+  },
+  {
+    "id": "local-replenishment",
+    "title": "Hệ thống gợi ý mua hàng nội địa",
+    "company": "ace",
+    "area": "report",
+    "start": "2025-05",
+    "end": "2025-09",
+    "summary": "Hệ thống gợi ý mua hàng nội địa chạy mỗi ngày, đổi cách đặt hàng từ phản ứng sang chủ động.",
+    "metric": {
+      "value": "14 tháng",
+      "label": "chạy liên tục",
+      "basis": "6 store, qua 3 đời Buyer"
+    },
+    "description": "Trước đây việc mua hàng nội địa dựa vào kinh nghiệm riêng của từng Buyer, theo một nguyên tắc đơn giản: bán được 10 thì mua lại 10.<br><br>Cách đó chạy được khi ít cửa hàng. Chuỗi lớn lên thì lộ hai vấn đề: mã bán chạy hay hết hàng nên lỡ cơ hội bán, còn mã bán chậm thì tồn cao nên vốn nằm trong kho. Quyết định mua cũng không có dữ liệu chứng minh, quản lý không kiểm được một Purchase Order được tạo dựa trên cơ sở nào.<br><br>Hệ thống chạy mỗi ngày cho 6 store và hơn 40 vendor, sống 14 tháng qua 3 đời Buyer, và nằm trong danh sách bàn giao chính thức khi mình nghỉ.",
+    "skills": {
+      "technical": [
+        "Excel Pivot",
+        "Data Analysis",
+        "Microsoft Power Query",
+        "Pivot Tables",
+        "Folder Structure Optimization",
+        "Power Pivot"
+      ],
+      "soft": [
+        "Business Process Improvement"
+      ]
+    },
+    "company_customer": "ACE HOME CENTER VIETNAM",
+    "link": "https://github.com/tramdangtai/local-replenishment-system",
+    "highlight": 3,
+    "deep_dive": {
+      "situation": "Mua hàng nội địa chạy bằng kinh nghiệm cá nhân của từng Buyer, theo đúng một nguyên tắc: bán được 10 thì mua lại 10. Cách đó chạy được khi ít cửa hàng. Tới 6 store thì nó vỡ ở bốn chỗ, và chỗ đau nhất là một vấn đề về chiều thông tin: Merchandise chỉ biết store hết hàng khi store gọi lên báo, tức là sau khi việc đã xảy ra, và lúc đó đặt hàng thì đã trễ đúng bằng lead time của vendor. PO còn gửi đi khi chưa đủ MOQ và MOA của vendor rồi bị trả về, phải làm lại. Và quản lý không có cách nào kiểm chứng một PO được tạo dựa trên cơ sở nào. Vấn đề không nằm ở chỗ Buyer quyết sai, mà ở chỗ không ai có cách nào biết đúng hay sai.",
+      "approach": "Mình dựng hệ thống lưu trữ và quy ước đặt tên trước, làm báo cáo sau, để dữ liệu tự cập nhật thay vì phải dán tay mỗi lần. Báo cáo chạy nhịp ngày vì chu kỳ mua hàng là nhịp ngày: hơn 40 vendor, lên PO 3 tuần mỗi tháng với một tuần cố tình để trống cho hàng vừa về có thời gian bán, và mỗi vendor được chia vào một ngày cụ thể. Mình đưa MOQ và MOA vào ngay trong kết quả để Buyer thấy ràng buộc ngay lúc quyết định, thay vì thấy sau khi vendor trả đơn về. Trong 4 tháng mình chạy 5 vòng bổ sung dữ liệu theo phản hồi hiện trường, và tháng 10/2025 viết lại M code để rút thời gian refresh.",
+      "results": [
+        [
+          "Số store phục vụ",
+          "6 (5 ở TP.HCM, 1 ở Đà Nẵng)"
+        ],
+        [
+          "Số vendor",
+          "hơn 40"
+        ],
+        [
+          "Chạy liên tục",
+          "14 tháng, 05/2025 đến 07/2026"
+        ],
+        [
+          "Số đời Buyer đã dùng",
+          "3"
+        ],
+        [
+          "Refresh sau khi tối ưu M code",
+          "hơn 30 phút xuống dưới 5"
+        ],
+        [
+          "Số vòng bổ sung theo hiện trường",
+          "5 vòng trong 4 tháng"
+        ]
+      ],
+      "outcome": "Nó đổi cơ chế đặt hàng từ phản ứng sang chủ động, và chấm dứt việc tạo PO không đủ MOQ, MOA. Khi mình nghỉ, nó vẫn nằm trong danh sách bàn giao chính thức. Chỗ mình muốn chỉ vào là việc nó sống qua 3 đời Buyer: một báo cáo mà chỉ một người đọc được thì chết theo người đó.",
+      "limit": "Mình không có số nền. Chưa ai từng đo tỉ lệ hết hàng, giá trị tồn kho hay số PO phải sửa lại, nên mình không nêu được con số cải thiện nào cho ba thứ đó. Đó cũng là thứ mình sẽ làm khác: đo trước khi xây."
+    }
+  },
+  {
+    "id": "import-workflow",
+    "title": "Chỗ làm việc chung cho dữ liệu nhập khẩu",
+    "company": "ace",
+    "area": "process",
+    "start": "2025-07",
+    "end": "2025-07",
+    "summary": "Một chỗ làm chung cho Merchandise và Logistics, thay cho mỗi người tự gom invoice một kiểu.",
+    "metric": {
+      "value": "Khoảng 3 lần",
+      "label": "nhanh hơn, lỗi gần như không còn"
+    },
+    "description": "Trong quy trình nhập khẩu, phòng Merchandise phải cung cấp nhiều dữ liệu cho Logistics, và cách làm cũ có ba vấn đề:<br><br>1. Không có chỗ làm việc chung, mỗi người xử lý riêng nên trùng lặp và tốn thời gian.<br>2. Kỹ năng Excel không đều, gom Commercial Invoice bằng tay hay sai, nhất là khi mã hàng bị trùng.<br>3. Quản lý không biết công việc đã tới đâu.<br><br>Mình gom lại thành một chỗ làm chung, có bảng mẫu và người phụ trách rõ cho từng phần. Khối lượng xử lý tăng khoảng 3 lần, lỗi gần như không còn.<br><br>Sau đó mình sửa thêm ba vòng theo góp ý thật. Vòng cuối tách một bảng lớn thành nhiều bảng nhỏ theo từng khâu, nên chính cấu trúc dữ liệu trở thành chỗ theo dõi tiến độ, không cần thêm hệ thống nào.",
+    "skills": {
+      "technical": [
+        "Data Management"
+      ],
+      "soft": [
+        "Workflow Optimization",
+        "Requirements Gathering",
+        "Communication"
+      ]
+    },
+    "company_customer": "ACE HOME CENTER VIETNAM",
+    "link": "https://github.com/tramdangtai/collaborative-import-workflow"
+  },
+  {
+    "id": "3pl-inventory",
+    "title": "Báo cáo tồn kho 3PL và phân bổ về store",
+    "company": "ace",
+    "area": "report",
+    "start": "2025-07",
+    "end": "2025-07",
+    "summary": "Báo cáo tồn kho thuê ngoài, nói luôn nên làm gì với từng mã ở từng store.",
+    "metric": {
+      "value": "14.441 SKU",
+      "label": "nhập khẩu nằm ở kho 3PL"
+    },
+    "description": "Công ty thuê kho 3PL để chứa hàng nhập khẩu. Khi số mã và số đơn tăng, hàng không được phân bổ hết về cửa hàng, nên nằm lại kho 3PL và tốn phí lưu kho.<br><br>Cũng không có báo cáo nào cho biết kho 3PL đang có bao nhiêu hàng, mã nào bán nhanh hay chậm ở từng store, và nên làm gì.<br><br>Phạm vi: 14.441 mã nhập khẩu ở một kho 3PL tại Bình Dương, phân về 5 store ở TP.HCM và 1 ở Đà Nẵng. Phí lưu kho ước tính khoảng 100 triệu đồng mỗi tháng.<br><br>Báo cáo cho ra tình trạng tồn (thấp, đủ, hết, dư) kèm 4 hành động cụ thể, nên người đọc biết phải làm gì. Phần lõi là một hàm M nhận mã store làm tham số, mỗi store một sheet riêng. Đà Nẵng có luật riêng vì ở xa.<br><br>Nói rõ phần chưa đo: số tiền tiết kiệm thật chưa bao giờ được đo.",
+    "skills": {
+      "technical": [
+        "Inventory Analysis",
+        "Data Analysis",
+        "Microsoft Power Query",
+        "Pivot Tables"
+      ],
+      "soft": [
+        "Data-driven Decision Making",
+        "Supply Chain Optimization"
+      ]
+    },
+    "company_customer": "ACE HOME CENTER VIETNAM",
+    "link": "https://github.com/tramdangtai/3pl-inventory-optimization"
+  },
+  {
+    "id": "dead-stock",
+    "title": "Chỉ số nhận diện hàng tồn đọng",
+    "company": "ace",
+    "area": "report",
+    "start": "2025-07",
+    "end": "2025-07",
+    "summary": "Chỉ số hàng tồn đọng đầu tiên của công ty, xử lý được cả mã hàng bị thay thế.",
+    "metric": {
+      "value": "1.200",
+      "label": "SKU tồn đọng tìm ra",
+      "basis": "ước tính, cỡ 3,1 tỷ đồng"
+    },
+    "description": "Công ty không có định nghĩa chung nào cho hàng tồn đọng. Mỗi người hiểu một kiểu, nên không ai đưa ra được con số để bàn.<br><br>Mình xây chỉ số Dead Stock với luật phân loại rõ ràng, xử lý được cả trường hợp SKU đã bị thay thế bằng mã khác (mapping record thay thế trong Power Query).<br><br>Kết quả: chỉ ra khoảng 1.200 SKU tồn đọng, tương ứng khoảng 3,1 tỷ đồng giá trị tồn kho. Lần đầu tiên con số này tồn tại để đem ra họp.",
+    "skills": {
+      "technical": [
+        "Microsoft Power Query",
+        "Data Modeling",
+        "Business Rule Design",
+        "Inventory Analytics"
+      ],
+      "soft": [
+        "Problem Definition"
+      ]
+    },
+    "company_customer": "ACE HOME CENTER VIETNAM",
+    "link": "https://github.com/tramdangtai/real-world-data-problems/tree/main/02-power-query/sku-replace-record-mapping-power-query",
+    "highlight": 4,
+    "deep_dive": {
+      "situation": "Phòng Merchandise quản lý cả hàng nhập khẩu lẫn hàng local, tồn kho trải trên nhiều công ty và nhiều kho. Dynamics 365 không cho truy cập trực tiếp database, nên mọi dữ liệu phải xuất ra Excel rồi tự xử lý. Không có chỉ số nào cho biết hàng nào đang nằm chết, tức tồn kho còn nhưng không phát sinh bán trong một khoảng thời gian đủ dài. Không có nó thì không ai nói được nên giảm giá hàng nào, thanh lý hàng nào, hay ngừng nhập hàng nào.",
+      "approach": "Việc chính là ghép dữ liệu bán hàng với tồn kho ở grain SKU, rồi xử lý các trường hợp biên làm con số sai. Khó nhất là SKU thay thế: mã cũ ngừng bán, mã mới không có lịch sử bán, nên phải mapping lịch sử sang. Ngoài ra phải định nghĩa ngưỡng thời gian thế nào là chết, và loại trừ hàng mới nhập chưa kịp bán. Mỗi SKU được gán một dynamic label (out of stock, dead stock, obsolete, aging ở 90, 180 và 270 ngày), rồi mapping chéo với 6 tiêu chí phân loại của công ty (Flagship, High Traffic, Cash Machine, Maintenance, Opportunity, Question Mark), vốn được định nghĩa bằng margin so với margin trung bình và tỉ lệ đóng góp doanh thu. Hiển thị bằng Power BI, kèm danh sách SKU xuất ra bàn giao cho Merchandise Manager để ra quyết định.",
+      "results": [
+        [
+          "Số SKU xác định là dead stock",
+          "khoảng 1.200"
+        ],
+        [
+          "Giá trị tồn kho tương ứng",
+          "khoảng 3,1 tỷ đồng"
+        ],
+        [
+          "Quản lý đã làm gì với danh sách",
+          "ngừng nhập, giảm giá sâu, kiểm tra và thanh lý"
+        ],
+        [
+          "Số SKU đã xử lý tới lúc mình nghỉ",
+          "khoảng 30 đến 40 phần trăm"
+        ],
+        [
+          "Chỉ số này trước dự án",
+          "không tồn tại"
+        ]
+      ],
+      "outcome": "Phần khó nhất, tức logic mapping SKU thay thế, đã viết lại thành một case công khai trong repo real-world-data-problems. Mình học DAX từ chính bài toán này, chứ không phải học trước rồi áp vào.",
+      "limit": "Con số 1.200 SKU và 3,1 tỷ là ước tính của chính mình đọc ra từ kết quả, không phải số đã kiểm toán. Phần còn lại vẫn đang trong tiến trình xử lý lúc mình nghỉ, vướng ở quy trình kế toán chứ không phải ở dữ liệu."
+    }
+  },
+  {
+    "id": "international-purchasing",
+    "title": "Báo cáo cho mua hàng quốc tế",
+    "company": "ace",
+    "area": "report",
+    "start": "2025-06",
+    "end": "2025-07",
+    "summary": "Báo cáo cho mua hàng quốc tế, có dự báo ba khoảng thời gian và lượng đặt gợi ý.",
+    "metric": {
+      "value": "200 tới 500 SKU",
+      "label": "được gợi ý mỗi kỳ"
+    },
+    "description": "Trước đây việc mua hàng quốc tế chỉ dựa vào Sales Report chung, không chuyên cho hàng nhập khẩu. Những chiều quan trọng như loại hàng, vendor, thương hiệu, trạng thái mã hàng và danh sách chặn mua đều thiếu.<br><br>Báo cáo này gom dữ liệu của mọi mã nhập khẩu về một chỗ, và cho phân tích theo thời gian, thương hiệu, vendor, ngành hàng và trạng thái.<br><br>Phần dự báo viết bằng DAX cho 3 khoảng thời gian (4, 6 và 9 tháng), kèm lượng đặt gợi ý, và tự bỏ các mã đang bị chặn mua. Mỗi kỳ gợi ý khoảng 200 tới 500 mã, chạy 2 tới 3 tháng một lần.",
+    "skills": {
+      "technical": [
+        "Data Management",
+        "Data Analysis",
+        "Data Modeling",
+        "Data Preparation",
+        "Microsoft Power Query",
+        "Pivot Tables"
+      ],
+      "soft": [
+        "Data-driven Decision Making"
+      ]
+    },
+    "company_customer": "ACE HOME CENTER VIETNAM",
+    "link": "https://github.com/tramdangtai/international-purchasing-report"
+  },
+  {
+    "id": "import-data-repository",
+    "title": "Kho dữ liệu hàng nhập khẩu tập trung",
+    "company": "ace",
+    "area": "foundation",
+    "start": "2025-06",
+    "end": "2025-06",
+    "summary": "Kho dữ liệu hàng nhập khẩu dùng lại được, để Logistics không phải hỏi lại từ đầu mỗi lô hàng.",
+    "metric": {
+      "value": "Vài giờ còn vài phút",
+      "label": "với mã hàng đã từng nhập"
+    },
+    "description": "Khi nhập hàng, Logistics cần MSDS, chất liệu, kích thước, HS code, thuế, hazmat và tên sản phẩm để khai báo hải quan.<br><br>Những thông tin đó không được lưu tập trung. Mỗi lô hàng, phòng Merchandise phải tìm và cung cấp lại từ đầu, kể cả với mã đã từng nhập, vừa tốn thời gian vừa dễ sai.<br><br>Mình dựng một kho dữ liệu nhập khẩu dùng lại được. Với mã đã từng nhập, thời gian xử lý từ vài giờ còn vài phút.<br><br>Về sau có thêm một nhánh theo dõi HS code theo từng lần nhập, khác grain với phần còn lại vốn theo từng mã hàng.",
+    "skills": {
+      "technical": [
+        "Data Management",
+        "Data Structures",
+        "Data Collection",
+        "Data Storage",
+        "Microsoft Power Query",
+        "ETL"
+      ],
+      "soft": [
+        "Team Communication",
+        "Requirement Gathering",
+        "Process Optimization"
+      ]
+    },
+    "company_customer": "ACE HOME CENTER VIETNAM",
+    "link": "https://github.com/tramdangtai/import-data-repository"
+  },
+  {
+    "id": "stock-value",
+    "title": "Tự động hoá báo cáo giá trị tồn kho",
+    "company": "ace",
+    "area": "report",
+    "start": "2025-04",
+    "end": "2025-05",
+    "summary": "Báo cáo giá trị tồn kho đầu tiên của công ty, sau đó tối ưu để mở được mỗi sáng.",
+    "metric": {
+      "value": "15 xuống dưới 2 phút",
+      "label": "thời gian tải"
+    },
+    "description": "Phòng Merchandise cần theo dõi giá trị tồn kho theo loại hàng, ngành hàng và vendor. Nhưng giá cost, tồn kho, loại hàng và ngành hàng nằm rải ở nhiều file, còn file tồn kho tải mỗi ngày thì rất lớn, nên tính tay vừa chậm vừa dễ sai.<br><br>Đây là báo cáo giá trị tồn kho đầu tiên của công ty. Về sau nhịp đổi từ tháng sang ngày, vì Giám đốc hay hỏi con số của hôm nay. Cách gỡ là thiết kế lại grain: xem theo tháng, riêng tháng hiện tại thì tính tới hôm nay.<br><br>Một vòng tối ưu bằng Table.Buffer, List.Buffer và nested table đưa file từ 40 MB xuống dưới 16 MB, thời gian tải từ hơn 15 phút xuống dưới 2 phút. Mười lăm tháng sau, nó vẫn nằm trong nhóm 4 báo cáo phải refresh xong trước 9 giờ 15 mỗi sáng.",
+    "skills": {
+      "technical": [
+        "Microsoft Power Query",
+        "Pivot Tables",
+        "Business Reporting",
+        "Data Modeling",
+        "Excel Pivot"
+      ],
+      "soft": [
+        "Performance Optimization"
+      ]
+    },
+    "company_customer": "ACE HOME CENTER VIETNAM",
+    "link": "https://github.com/tramdangtai/stock-value-automation"
+  },
+  {
+    "id": "web-data-collection",
+    "title": "Tự động lấy dữ liệu sản phẩm từ web nội bộ",
+    "company": "ace",
+    "area": "automation",
+    "start": "2025-01",
+    "end": "2025-03",
+    "summary": "Python và Selenium lấy thông tin sản phẩm từ web nội bộ cho một đơn nhập khẩu lớn.",
+    "metric": {
+      "value": "Khoảng 1.000 SKU",
+      "label": "tương đương 50 tới 83 giờ làm tay"
+    },
+    "description": "Khi có đơn nhập khẩu mới, phòng Merchandise cần nhanh tên, mô tả, chất liệu và kích thước của từng sản phẩm để Logistics khai hải quan và in nhãn phụ. Thông tin có trên website nội bộ, nhưng phải chép tay từng mã.<br><br>Mình tự động hoá việc này bằng Python và Selenium cho một đơn hàng Mỹ khoảng 1.000 mã. Mở tay từng mã mất 3 tới 5 phút, tính cả lúc chờ web và đăng nhập lại, tức khoảng 50 tới 83 giờ làm tay.<br><br>Mình chia thành 5 tới 10 đợt, mỗi đợt 100 tới 200 mã, vừa để kiểm chất lượng vừa để giới hạn thiệt hại khi hỏng, và ghi ra CSV ngay sau mỗi mã.<br><br>Các đơn nhỏ sau đó được làm tay dựa trên dữ liệu đã lấy. Đó là quyết định có chủ ý, không phải dự án bỏ dở.",
+    "skills": {
+      "technical": [
+        "Python",
+        "Selenium",
+        "Pandas"
+      ],
+      "soft": [
+        "Process Automation"
+      ]
+    },
+    "company_customer": "ACE HOME CENTER VIETNAM",
+    "link": "https://github.com/tramdangtai/internal-web-data-automation"
+  },
+  {
+    "id": "sales-report",
+    "title": "Tối ưu báo cáo doanh số",
+    "company": "ace",
+    "area": "report",
+    "start": "2024-11",
+    "end": "2024-12",
+    "summary": "Báo cáo doanh số dựng lại từ copy và dán thành một luồng Power Query có tham số.",
+    "metric": {
+      "value": "150 xuống dưới 26 MB",
+      "label": "và còn chạy sau 20 tháng"
+    },
+    "description": "Báo cáo doanh số hàng tuần được làm bằng cách copy và dán hàng trăm nghìn dòng dữ liệu thô, rồi dùng công thức Excel cơ bản. File nặng hơn 150 MB, tải chậm, khó cập nhật và dễ sai.<br><br>Mình dựng lại thành một luồng Power Query có tham số, và lần đầu tách dữ liệu nguồn khỏi file báo cáo. File từ hơn 150 MB xuống dưới 26 MB. Sang kỳ mới chỉ cần đổi tham số rồi bấm Refresh.<br><br>Đây là báo cáo Power Query đầu tiên mình làm ở ACE, 3 tháng sau khi vào. Hai mươi tháng sau nó vẫn chạy: tháng 7/2026 nó là một trong 4 báo cáo phải refresh xong trước 9 giờ 15 mỗi sáng.",
+    "skills": {
+      "technical": [
+        "Microsoft Power Query",
+        "Pivot Tables",
+        "ETL",
+        "Parameter & Data Connection Management"
+      ],
+      "soft": [
+        "Workflow Optimization"
+      ]
+    },
+    "company_customer": "ACE HOME CENTER VIETNAM",
+    "link": "https://github.com/tramdangtai/sales-report-optimization"
+  },
+  {
+    "id": "sku-data-entry",
+    "title": "Tự động điền template tạo mã hàng mới",
+    "company": "ace",
+    "area": "automation",
+    "start": "2024-10",
+    "end": "2024-11",
+    "summary": "Nhập một lần, macro VBA điền đủ mọi template tạo mã hàng mới.",
+    "metric": {
+      "value": "20 xuống dưới 2 phút",
+      "label": "cho mỗi lô mã hàng"
+    },
+    "description": "Tạo một mã hàng mới nghĩa là gõ cùng một thông tin vào nhiều template Excel khác nhau để gửi IT. Chậm, dễ sai, và mỗi template có định dạng và luật riêng.<br><br>Mình làm một file Excel trung tâm với macro VBA: nhập một lần, bấm một nút, điền đủ mọi template và kiểm luôn thông tin đã đủ và đúng chưa.<br><br>Mỗi lô mã hàng từ hơn 20 phút xuống dưới 2 phút, và lỗi gõ lại không còn. Ba luồng hàng (nhập khẩu, mua đứt nội địa, ký gửi nội địa) có bộ template riêng.<br><br>Công việc này phục vụ hơn 2.900 mã mới từ đầu 2025 tới tháng 6/2026, khoảng 18 tháng. Người dùng thật là 2 trên 3 người trong team. Công cụ được đăng lên SharePoint của team kèm hướng dẫn cài cho từng máy, và vẫn nằm trong Operations Manual lúc bàn giao tháng 7/2026.",
+    "skills": {
+      "technical": [
+        "VBA Excel",
+        "Excel Automation",
+        "Microsoft Excel Macros"
+      ],
+      "soft": [
+        "Process Automation"
+      ]
+    },
+    "company_customer": "ACE HOME CENTER VIETNAM",
+    "link": "https://github.com/tramdangtai/data-entry-automation"
+  }
 ]

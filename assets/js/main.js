@@ -1,198 +1,258 @@
-/* Portfolio - Tram Dang Tai
-   Static, JSON-driven, bilingual (vi / en).
-   Vietnamese files: data/<name>.json
-   English files:    data/<name>.en.json  (falls back to Vietnamese if absent)
-*/
+/* Entry point: routing, header, and which screen state is on the page.
+   State precedence: error, loading, not found, empty, data. */
 
-const I18N = {
-  vi: {
-    about: 'Về mình',
-    projects: 'Dự án',
-    certs: 'Chứng chỉ',
-    posts: 'Bài viết',
-    contact: 'Liên hệ',
-    period: 'Thời gian: Từ',
-    to: 'đến',
-    technical: 'Kỹ thuật',
-    soft: 'Kỹ năng mềm',
-    company: 'Công ty / Khách hàng',
-    viewProject: 'Xem repo / chi tiết dự án',
-    noLink: 'Nội bộ công ty, không có bản công khai',
-    viewCert: 'Xem chứng chỉ',
-    postsNote: '',
-    locale: 'vi-VN'
-  },
-  en: {
-    about: 'About',
-    projects: 'Projects',
-    certs: 'Certificates',
-    posts: 'Writing',
-    contact: 'Contact',
-    period: 'Period: From',
-    to: 'to',
-    technical: 'Technical',
-    soft: 'Soft skills',
-    company: 'Company / Customer',
-    viewProject: 'View project repo / detail',
-    noLink: 'Internal company work, no public artifact',
-    viewCert: 'View certificate',
-    postsNote: 'These posts are written in Vietnamese.',
-    locale: 'en-GB'
-  }
+import { cachedData, loadData } from "./data.js";
+import { detailView } from "./detail.js";
+import { el } from "./dom.js";
+import { HOME_URL, I18N } from "./i18n.js";
+import { listView } from "./list.js";
+import { chosenTheme, effectiveTheme, initialLang, onSystemThemeChange, saveLang, toggleTheme } from "./prefs.js";
+
+const SKELETON_ROWS = 6;
+
+const main = document.getElementById("noi-dung");
+const byId = (id) => document.getElementById(id);
+
+const state = {
+  lang: initialLang(),
+  failed: false,
+  view: "",
+  listScroll: 0,
+  lastProjectId: "",
+  followedLink: false,
 };
 
-const LANG_KEY = 'portfolio-lang';
+const strings = () => I18N[state.lang];
 
-function getLang() {
-  let saved = null;
-  try { saved = localStorage.getItem(LANG_KEY); } catch (e) { /* private mode */ }
-  if (saved === 'vi' || saved === 'en') return saved;
-  const nav = (navigator.language || 'en').toLowerCase();
-  return nav.startsWith('vi') ? 'vi' : 'en';
+function parseRoute() {
+  const found = /^#(du-an|case)\/(.*)$/.exec(location.hash);
+  if (!found) return { name: "list", id: "" };
+  return { name: found[1] === "case" ? "case" : "project", id: found[2] };
 }
 
-function setLang(lang) {
-  try { localStorage.setItem(LANG_KEY, lang); } catch (e) { /* private mode */ }
-  render(lang);
+function readFilters() {
+  const params = new URLSearchParams(location.search);
+  const known = (table, value) => (Object.hasOwn(table, value || "") ? value : "");
+  return {
+    company: known(strings().company, params.get("cty")),
+    area: known(strings().area, params.get("loai")),
+  };
 }
 
-/* Which data files actually have an English version on disk.
-   certs and posts are deliberately not translated: certificate titles are
-   course names, and posts are the original Vietnamese LinkedIn text. */
-const TRANSLATED = new Set(['profile', 'projects']);
-
-async function loadJSON(name, lang) {
-  const bust = '?v=' + Date.now();
-  const useEn = lang === 'en' && TRANSLATED.has(name);
-  const res = await fetch(`data/${name}${useEn ? '.en' : ''}.json${bust}`);
-  return res.json();
+function replaceQuery(changes) {
+  const url = new URL(location.href);
+  for (const [name, value] of Object.entries(changes)) {
+    if (value) url.searchParams.set(name, value);
+    else url.searchParams.delete(name);
+  }
+  history.replaceState(history.state, "", url);
 }
 
-async function render(lang) {
-  const t = I18N[lang];
-  document.documentElement.lang = lang;
-
-  document.querySelectorAll('.lang-switch button').forEach(b => {
-    b.classList.toggle('active', b.dataset.lang === lang);
-    b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
-  });
-
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    el.textContent = t[el.dataset.i18n];
-  });
-
-  const profile = await loadJSON('profile', lang);
-  document.getElementById('name').innerText = profile.name;
-  document.getElementById('headline').innerText = profile.headline;
-  document.getElementById('summary').innerHTML = profile.summary;
-
-  const projects = await loadJSON('projects', lang);
-  window.PROJECTS = projects;
-  renderProjects(projects, t);
-
-  const certs = await loadJSON('certs', lang);
-  renderCerts(certs, t);
-
-  const posts = await loadJSON('posts', lang);
-  document.getElementById('posts-note').textContent = t.postsNote;
-  renderPosts(posts, t);
-
-  renderContact(profile.contacts);
+/** English stays visible in the address; Vietnamese only replaces an existing parameter. */
+function syncLangParam() {
+  if (state.lang === "en" || new URLSearchParams(location.search).has("lang")) {
+    replaceQuery({ lang: state.lang });
+  }
 }
 
-function renderProjects(projects, t) {
-  const container = document.getElementById('project-list');
-  container.innerHTML = projects.map(p => `
-<div class="project-card">
-<h3>${p.title}</h3>
-<h4>${t.period} ${p.start} ${t.to} ${p.end}</h4>
-<hr>
-<p>${p.description}</p>
-<hr>
-<p><strong>${t.technical}:</strong> ${(p.skills?.technical || []).join(', ')}</p>
-<p><strong>${t.soft}:</strong> ${(p.skills?.soft || []).join(', ')}</p>
-<p><strong>${t.company}:</strong> ${p.company_customer}</p>
-${p.link ? `<p><a href="${p.link}" target="_blank" rel="noopener">${t.viewProject}</a></p>` : `<p class="no-link">${t.noLink}</p>`}
-</div>
-`).join('');
+function homeHref(hash = "") {
+  const url = new URL(state.lang === "en" ? "en/" : "", HOME_URL);
+  url.searchParams.set("theme", chosenTheme() || "system");
+  url.hash = hash;
+  return url.href;
 }
 
-function renderCerts(certs, t) {
-  const container = document.getElementById('cert-list');
-
-  container.innerHTML = certs.map(c => {
-    const skillsHTML = Array.isArray(c.skills) && c.skills.length
-      ? `<div class="cert-skills">${c.skills.map(s => `<span class="cert-skill">${escapeHtml(s)}</span>`).join('')}</div>`
-      : '';
-
-    return `
-      <div class="cert-card">
-        <h3 class="cert-title">${escapeHtml(c.title)}</h3>
-        <div class="cert-provider">${escapeHtml(c.provider)}</div>
-
-        <div class="cert-meta">
-          ${c.date ? `<span>${new Date(c.date).toLocaleDateString(t.locale)}</span>` : ''}
-        </div>
-
-        ${skillsHTML}
-
-        ${c.url ? `<a class="cert-link" href="${c.url}" target="_blank" rel="noopener">${t.viewCert}</a>` : ''}
-      </div>
-    `;
-  }).join('');
+/** Every link to the main site carries the current language and theme. */
+function syncHomeLinks() {
+  for (const link of document.querySelectorAll("a[data-home]")) link.href = homeHref(link.dataset.home);
 }
 
-function escapeHtml(str) {
-  if (!str) return '';
-  return String(str)
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('"', '&quot;')
-    .replaceAll("'", '&#39;');
+function shareUrl(id) {
+  const url = new URL(location.pathname, location.origin);
+  url.searchParams.set("lang", state.lang);
+  url.hash = `du-an/${id}`;
+  return url.href;
 }
 
-function renderPosts(posts, t) {
-  const container = document.getElementById('post-list');
-
-  container.innerHTML = posts.map(p => `
-    <div class="post-card">
-      <h3 class="post-title">
-        <a href="${p.url}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a>
-      </h3>
-
-      <div class="post-meta">
-        ${p.date ? `<span>${new Date(p.date).toLocaleDateString(t.locale)}</span>` : ''}
-        ${p.platform ? `<span class="post-platform">${escapeHtml(p.platform)}</span>` : ''}
-      </div>
-    </div>
-  `).join('');
+function renderHeader() {
+  const t = strings();
+  document.documentElement.lang = state.lang;
+  document.querySelector('meta[name="description"]').content = t.description;
+  byId("bo-qua").textContent = t.skip;
+  byId("dieu-huong").setAttribute("aria-label", t.navLabel);
+  const labels = { ten: t.ownerName, "ho-so": t.navProfile, "du-an": t.navProjects, "lien-lac": t.navContact };
+  for (const [id, text] of Object.entries(labels)) byId(`nav-${id}`).textContent = text;
+  syncHomeLinks();
+  const lang = byId("doi-ngon-ngu");
+  lang.textContent = t.langShort;
+  lang.lang = state.lang === "vi" ? "en" : "vi";
+  lang.setAttribute("aria-label", t.langLabel);
+  renderThemeButton();
 }
 
-function renderContact(contacts) {
-  const wrap = document.getElementById('contact-icons');
-
-  wrap.innerHTML = `
-    <a href="mailto:${contacts.email}" class="contact-item" title="Email">
-      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/gmail.svg" alt="Email"/>
-    </a>
-
-    <a href="${contacts.linkedin}" target="_blank" rel="noopener" class="contact-item" title="LinkedIn">
-      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/linkedin.svg" alt="LinkedIn"/>
-    </a>
-
-    <a href="${contacts.facebook}" target="_blank" rel="noopener" class="contact-item" title="Facebook">
-      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/facebook.svg" alt="Facebook"/>
-    </a>
-
-    <a href="${contacts.github}" target="_blank" rel="noopener" class="contact-item" title="GitHub">
-      <img src="https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/github.svg" alt="GitHub"/>
-    </a>
-  `;
+function renderThemeButton() {
+  const dark = effectiveTheme() === "dark";
+  byId("doi-nen").setAttribute("aria-label", dark ? strings().toLight : strings().toDark);
+  byId("icon-sang").toggleAttribute("hidden", !dark);
+  byId("icon-toi").toggleAttribute("hidden", dark);
+  const surface = getComputedStyle(document.documentElement).getPropertyValue("--surface").trim();
+  document.querySelector('meta[name="theme-color"]').content = surface;
 }
 
-document.querySelectorAll('.lang-switch button').forEach(b => {
-  b.addEventListener('click', () => setLang(b.dataset.lang));
+function loadingView(t) {
+  return el(
+    "div",
+    { class: "xuong" },
+    el("p", { class: "an", role: "status" }, t.loading),
+    Array.from({ length: SKELETON_ROWS }, () => el(
+      "div",
+      { class: "dong", "aria-hidden": "true" },
+      el("span", { class: "khung khung--ngan" }),
+      el("span", { class: "khung khung--dai" }),
+      el("span", { class: "khung khung--ngan" }),
+    )),
+  );
+}
+
+function messageView(message, action) {
+  return el("div", { class: "bao bao--trang" }, el("h1", { tabindex: "-1" }, message), action);
+}
+
+function buildView(route, data, animate) {
+  const t = strings();
+  if (state.failed) {
+    const retry = el("button", { type: "button", class: "nut nut--chinh", onclick: retryLoad }, t.retry);
+    return { name: "error", title: t.listTitle, node: messageView(t.loadError, retry) };
+  }
+  if (!data) return { name: "loading", title: t.listTitle, node: loadingView(t) };
+
+  const project = route.name === "project" && data.projects.find((p) => p.id === route.id);
+  const missingCase = route.name === "case" && !data.cases.some((c) => c.id === route.id);
+  if ((route.name === "project" && !project) || missingCase) {
+    const seeAll = el("a", { href: "./", class: "nut nut--chinh", onclick: goToList }, t.seeAll);
+    return { name: "missing", title: t.listTitle, node: messageView(t.notFound, seeAll) };
+  }
+  if (project) {
+    return {
+      name: "detail",
+      title: `${project.title} | ${t.ownerName}`,
+      node: detailView({ t, data, project, shareUrl: shareUrl(project.id), onBack: goToList, animate }),
+    };
+  }
+  return {
+    name: "list",
+    title: t.listTitle,
+    node: listView({
+      t,
+      data,
+      filters: readFilters(),
+      openCaseId: route.name === "case" ? route.id : "",
+      onFilter: ({ company, area }) => replaceQuery({ cty: company, loai: area }),
+    }),
+  };
+}
+
+/** Draws the current route. `moveFocus` is off when only the wording changes. */
+function render({ moveFocus = true, animate = false } = {}) {
+  const route = parseRoute();
+  const previous = state.view;
+  const view = buildView(route, cachedData(state.lang), animate);
+  state.view = view.name;
+  main.replaceChildren(view.node);
+  syncHomeLinks();
+  main.setAttribute("aria-busy", String(view.name === "loading"));
+  document.title = view.title;
+  if (view.name === "detail") state.lastProjectId = route.id;
+  if (moveFocus && view.name !== "loading") settle(route, view.name, previous);
+}
+
+/** Puts scroll position and focus where the reader expects them after a change. */
+function settle(route, view, previous) {
+  const focus = (node) => node?.focus({ preventScroll: true });
+  if (view === "detail" || view === "missing") {
+    window.scrollTo(0, 0);
+    focus(main.querySelector("h1"));
+  } else if (view === "list" && route.name === "case") {
+    const row = byId(`case-${route.id}`);
+    row.scrollIntoView({ block: "start" });
+    focus(row);
+  } else if (view === "list" && (previous === "detail" || previous === "missing")) {
+    window.scrollTo(0, state.listScroll);
+    focus(main.querySelector(`[data-project="${CSS.escape(state.lastProjectId)}"]`) || main.querySelector("h1"));
+  }
+}
+
+function rememberListPosition() {
+  if (state.view === "list") state.listScroll = window.scrollY;
+}
+
+function goToList(event) {
+  if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  rememberListPosition();
+  history.pushState(null, "", `${location.pathname}${location.search}`);
+  render();
+}
+
+async function load() {
+  const lang = state.lang;
+  state.failed = false;
+  if (!cachedData(lang)) {
+    main.setAttribute("aria-busy", "true");
+    if (state.view === "" || state.view === "error") render();
+  }
+  try {
+    await loadData(lang);
+  } catch (error) {
+    console.error(error);
+    if (lang !== state.lang) return;
+    state.failed = true;
+  }
+  if (lang !== state.lang) return; // a newer language choice owns the screen
+  render({ moveFocus: ["", "loading", "error"].includes(state.view) });
+}
+
+/* The retry button leaves the page, so focus has to land somewhere. */
+async function retryLoad() {
+  await load();
+  main.querySelector("h1")?.focus({ preventScroll: true });
+}
+
+function switchLang() {
+  rememberListPosition();
+  state.lang = state.lang === "vi" ? "en" : "vi";
+  saveLang(state.lang);
+  replaceQuery({ lang: state.lang });
+  renderHeader();
+  load();
+}
+
+history.scrollRestoration = "manual";
+
+byId("doi-ngon-ngu").addEventListener("click", switchLang);
+byId("doi-nen").addEventListener("click", () => {
+  toggleTheme();
+  renderHeader();
+});
+onSystemThemeChange(renderThemeButton);
+byId("bo-qua").addEventListener("click", (event) => {
+  event.preventDefault();
+  main.focus();
+});
+byId("nav-du-an").addEventListener("click", goToList);
+document.addEventListener("click", (event) => {
+  if (!event.target.closest('a[href^="#du-an/"]')) return;
+  rememberListPosition();
+  state.followedLink = true;
+});
+window.addEventListener("popstate", () => {
+  rememberListPosition();
+  const animate = state.followedLink;
+  state.followedLink = false;
+  syncLangParam();
+  render({ animate });
 });
 
-render(getLang());
+syncLangParam();
+renderHeader();
+load();

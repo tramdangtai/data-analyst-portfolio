@@ -1,57 +1,71 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="vi">
 
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Data Analyst Portfolio</title>
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dự án của Trầm Đăng Tài</title>
+  <meta name="description" content="Các dự án dữ liệu trong bán lẻ, FMCG và F&amp;B của Trầm Đăng Tài: bối cảnh, cách làm, kết quả đo được và giới hạn.">
+  <meta property="og:title" content="Dự án của Trầm Đăng Tài">
+  <meta property="og:description" content="Dự án dữ liệu trong bán lẻ, FMCG và F&amp;B: bối cảnh, cách làm, kết quả đo được và giới hạn.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    /* Runs before the stylesheets so the page never flashes the wrong theme. */
+    try {
+      var url = new URL(location.href);
+      var asked = url.searchParams.get("theme");
+      var given = asked === "light" || asked === "dark";
+      if (asked !== null) {
+        url.searchParams.delete("theme");
+        history.replaceState(history.state, "", url);
+      }
+      if (given) document.documentElement.dataset.theme = asked;
+      if (given) localStorage.setItem("portfolio-theme", asked);
+      else if (asked === "system") localStorage.removeItem("portfolio-theme");
+      var saved = localStorage.getItem("portfolio-theme");
+      if (!given && (saved === "light" || saved === "dark")) document.documentElement.dataset.theme = saved;
+    } catch (error) { /* storage blocked: follow the system theme */ }
+  </script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="module" src="assets/js/main.js"></script>
 </head>
 
 <body>
-  <header>
-    <nav class="lang-switch" aria-label="Language">
-      <button type="button" data-lang="vi" lang="vi">Tiếng Việt</button>
-      <button type="button" data-lang="en" lang="en">English</button>
+  <a class="bo-qua" id="bo-qua" href="#noi-dung">Bỏ qua đầu trang</a>
+
+  <header class="dau">
+    <nav class="trang dau__hang" id="dieu-huong" aria-label="Điều hướng chính">
+      <a class="dau__ten" id="nav-ten" data-home="">Trầm Đăng Tài</a>
+      <a class="dau__rong" id="nav-ho-so" data-home="">Hồ sơ</a>
+      <a id="nav-du-an" href="./" aria-current="page">Dự án</a>
+      <a class="dau__rong" id="nav-lien-lac" data-home="lien-lac">Liên lạc</a>
+      <button type="button" id="doi-ngon-ngu" lang="en" aria-label="EN, switch to English">EN</button>
+      <button type="button" id="doi-nen" aria-label="Chuyển sang nền tối">
+        <svg id="icon-toi" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+        </svg>
+        <svg id="icon-sang" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+          <circle cx="12" cy="12" r="4" />
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+        </svg>
+      </button>
     </nav>
-    <h1 id="name"></h1>
-    <p id="headline"></p>
   </header>
 
+  <main class="trang" id="noi-dung" tabindex="-1"></main>
 
-  <details id="about" open>
-    <summary data-i18n="about">Về mình</summary>
-    <p id="summary"></p>
-  </details>
-
-
-  <details id="projects" open>
-    <summary data-i18n="projects">Dự án</summary>
-    <div id="project-list" ></div>
-  </details>
-
-
-  <details id="certs">
-    <summary data-i18n="certs">Chứng chỉ</summary>
-    <div id="cert-list" class="cert-list"></div>
-  </details>
-
-
-  <details id="posts">
-    <summary data-i18n="posts">Bài viết</summary>
-    <p id="posts-note" class="posts-note"></p>
-    <div id="post-list" class="post-list"></div>
-  </details>
-
-
-
-  <details id="contact">
-    <summary data-i18n="contact">Liên hệ</summary>
-    <div id="contact-icons" class="contact-icons"></div>
-  </details>
-
-
-  <script src="assets/js/main.js"></script>
+  <noscript>
+    <div class="trang">
+      <h1>Dự án của Trầm Đăng Tài</h1>
+      <p>Trang này cần JavaScript để hiện danh sách dự án.
+        <a href="https://tramdangtai.damhoanhien.workers.dev/?theme=system">Xem hồ sơ và liên lạc</a></p>
+    </div>
+  </noscript>
 </body>
 
 </html>

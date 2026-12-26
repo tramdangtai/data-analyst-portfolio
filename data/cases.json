@@ -1,0 +1,58 @@
+[
+  {
+    "id": "split-formula-table",
+    "tool": "Power Query",
+    "title": "Tách table có công thức thành phần nhập và query",
+    "summary": "Vì sao Refresh All phải chạy hai lượt, và khuôn để còn một lượt.",
+    "link": "https://github.com/tramdangtai/real-world-data-problems/tree/main/02-power-query/split-formula-table-into-input-and-query"
+  },
+  {
+    "id": "latest-file-sharepoint",
+    "tool": "Power Query",
+    "title": "Tự lấy file mới nhất từ folder SharePoint",
+    "summary": "Đi vào đúng folder công ty và năm hiện tại, lấy file mới nhất theo ngày trong tên file.",
+    "link": "https://github.com/tramdangtai/real-world-data-problems/tree/main/02-power-query/dynamic-latest-file-sharepoint-power-query"
+  },
+  {
+    "id": "year-file-filter",
+    "tool": "Power Query",
+    "title": "Chỉ nạp file của vài năm gần nhất",
+    "summary": "Bớt bước xử lý trên table, lọc file theo năm trước khi đọc nội dung.",
+    "link": "https://github.com/tramdangtai/real-world-data-problems/tree/main/02-power-query/optimizing-year-based-file-filtering-in-power-query"
+  },
+  {
+    "id": "sku-replace-mapping",
+    "tool": "Power Query",
+    "title": "Nối lịch sử bán của mã cũ sang mã thay thế",
+    "summary": "Dùng record làm từ điển tra mã, thay cho merge rồi expand rồi đổi tên cột.",
+    "link": "https://github.com/tramdangtai/real-world-data-problems/tree/main/02-power-query/sku-replace-record-mapping-power-query"
+  },
+  {
+    "id": "year-month-filter",
+    "tool": "Power Query",
+    "title": "Lọc file theo năm và tháng",
+    "summary": "Chỉ đọc tháng này và tháng trước, và sửa chỗ tháng 1 lùi về tháng 0.",
+    "link": "https://github.com/tramdangtai/real-world-data-problems/tree/main/02-power-query/dynamic-file-filtering-by-year-month"
+  },
+  {
+    "id": "latest-value-by-group",
+    "tool": "Power Query",
+    "title": "Lấy giá trị tại ngày gần nhất theo nhóm",
+    "summary": "Sort rồi xoá trùng trông đúng mà có lúc sai. Đúng trước, nhanh sau.",
+    "link": "https://github.com/tramdangtai/real-world-data-problems/tree/main/02-power-query/latest-value-by-group"
+  },
+  {
+    "id": "kpi-chart",
+    "tool": "Excel",
+    "title": "Chart KPI trong Excel: thực tế so với mục tiêu",
+    "summary": "Một chart in ra được, nhìn vào biết đạt chưa, còn thiếu bao nhiêu, được bao nhiêu phần trăm.",
+    "link": "https://github.com/tramdangtai/real-world-data-problems/tree/main/01-excel/kpi-chart-in-excel-actual-vs-target"
+  },
+  {
+    "id": "cumulative-sales",
+    "tool": "Excel",
+    "title": "Doanh số luỹ kế khi không được đổi cấu trúc dữ liệu",
+    "summary": "Dữ liệu nằm ngang, chỉ được viết trong một ô, và phải giải thích lại được.",
+    "link": "https://github.com/tramdangtai/real-world-data-problems/tree/main/01-excel/dynamic-cumulative-sales"
+  }
+]
