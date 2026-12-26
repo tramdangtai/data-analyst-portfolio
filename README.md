@@ -11,7 +11,7 @@ A static, JSON-driven project index. No database, no backend, no build step. Pro
 | Period | Project | Measured result |
 | --- | --- | --- |
 | 2026-11 | [Store Data Mart untangling](https://github.com/tramdangtai/real-world-data-problems/tree/main/02-power-query/split-formula-table-into-input-and-query) | Over 168,000 Excel formulas in the main file down to 0, refresh steps from 5 to 3, all 157 output column names unchanged. |
-| 2026-08 | [Planogram Web App (Digital Twin)](https://ubl-digital-twin.vercel.app) | 3-role web app for a 300+ store, 20 retailer footprint. Edit cycle ~5x faster than Canva. Not in production at handover; one Trade Marketing user adopted it 12 days after I left. |
+| 2026-08 | [Planogram Web App (Digital Twin)](https://planogram-demo.damhoanhien.workers.dev/?lang=en) | 3-role web app for a 300+ store, 20 retailer footprint. Edit cycle ~5x faster than Canva. Not in production at handover; one Trade Marketing user adopted it 12 days after I left. The link opens a rebuilt demo with made-up data. |
 | 2026-08 | Product image automation | 429 SKUs, ~1.5 person-days of manual work replaced by one formula. Coverage table for all 11,906 items handed over, not yet operational. |
 | 2026-07 | Sales Analysis Report | 7 sheets in 5 working days over 10,000+ SKUs and ~300 customer accounts. Created a `customer_group` layer that did not exist: ~300 accounts into ~20 groups. |
 | 2026-07 | Operations Manual | 46 markdown files and 11 canvases in 8 folders, written in 7 working days. Still being used 38 days after my last day. |

@@ -97,7 +97,7 @@
       "value": "Khoảng 5 lần",
       "label": "nhanh hơn Canva, đo trên bản thử"
     },
-    "description": "Planogram đang được làm bằng Canva, mỗi lần chỉnh là làm lại gần như từ đầu, và không có chỗ nào lưu lại trạng thái kệ hàng của từng store.<br><br>Mình build một web app quản lý planogram với 3 vai người dùng, cho phạm vi hơn 300 store thuộc 20 retailer, dự kiến 5 đến 10 planogram mỗi tháng. Vòng chỉnh sửa nhanh hơn khoảng 5 lần so với Canva, đo trên bản thử.<br><br>Nói rõ phần chưa đạt: tới ngày làm việc cuối cùng (12/08/2026), app chưa vận hành chính thức, 0 planogram chạy thật.<br><br>Phần đáng kể là chuyện xảy ra sau đó: ngày 24/08/2026, tức 12 ngày sau khi mình đã nghỉ, một bạn Trade Marketing (người trực tiếp làm planogram) tự mở app ra dùng, tự xin thêm account quyền Edit, và đang tính train thêm 2 nhân viên mới.",
+    "description": "Planogram đang được làm bằng Canva, mỗi lần chỉnh là làm lại gần như từ đầu, và không có chỗ nào lưu lại trạng thái kệ hàng của từng store.<br><br>Mình build một web app quản lý planogram với 3 vai người dùng, cho phạm vi hơn 300 store thuộc 20 retailer, dự kiến 5 đến 10 planogram mỗi tháng. Vòng chỉnh sửa nhanh hơn khoảng 5 lần so với Canva, đo trên bản thử.<br><br>Nói rõ phần chưa đạt: tới ngày làm việc cuối cùng (12/08/2026), app chưa vận hành chính thức, 0 planogram chạy thật.<br><br>Phần đáng kể là chuyện xảy ra sau đó: ngày 24/08/2026, tức 12 ngày sau khi mình đã nghỉ, một bạn Trade Marketing (người trực tiếp làm planogram) tự mở app ra dùng, tự xin thêm account quyền Edit, và đang tính train thêm 2 nhân viên mới.<br><br>Link ở trang này mở bản demo mình làm lại tháng 12/2026: không cần đăng nhập, mọi tên và số liệu trong đó đều bịa. Các con số ở trên là của bản gốc.",
     "skills": {
       "technical": [
         "Web Application Development",
@@ -111,7 +111,7 @@
       ]
     },
     "company_customer": "UBL VIETNAM",
-    "link": "https://ubl-digital-twin.vercel.app"
+    "link": "https://planogram-demo.damhoanhien.workers.dev"
   },
   {
     "id": "sales-analysis-report",

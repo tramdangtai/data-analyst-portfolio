@@ -97,7 +97,7 @@
       "value": "Around 5x",
       "label": "faster than Canva, on the trial version"
     },
-    "description": "Planograms were being made in Canva. Every revision meant redoing most of the work, and there was nowhere that held the current shelf state of each store.<br><br>I built a planogram web app with three user roles, scoped to a footprint of 300+ stores across 20 retailers, with an expected volume of 5 to 10 planograms a month. The edit cycle is around 5x faster than Canva, measured on the trial version.<br><br>Saying the weak part plainly: as of my last working day (12 Aug 2026), the app was not in official production. Zero planograms had been run on it.<br><br>What happened next is the part worth reporting: on 24 Aug 2026, twelve days after I left, a Trade Marketing colleague (the person who actually builds planograms) opened it on their own, asked for an Edit account, and started planning to train two new staff on it.",
+    "description": "Planograms were being made in Canva. Every revision meant redoing most of the work, and there was nowhere that held the current shelf state of each store.<br><br>I built a planogram web app with three user roles, scoped to a footprint of 300+ stores across 20 retailers, with an expected volume of 5 to 10 planograms a month. The edit cycle is around 5x faster than Canva, measured on the trial version.<br><br>Saying the weak part plainly: as of my last working day (12 Aug 2026), the app was not in official production. Zero planograms had been run on it.<br><br>What happened next is the part worth reporting: on 24 Aug 2026, twelve days after I left, a Trade Marketing colleague (the person who actually builds planograms) opened it on their own, asked for an Edit account, and started planning to train two new staff on it.<br><br>The link on this page opens a demo I rebuilt in December 2026: no login, and every name and number in it is made up. The figures above come from the original app.",
     "skills": {
       "technical": [
         "Web Application Development",
@@ -111,7 +111,7 @@
       ]
     },
     "company_customer": "UBL VIETNAM",
-    "link": "https://ubl-digital-twin.vercel.app"
+    "link": "https://planogram-demo.damhoanhien.workers.dev/?lang=en"
   },
   {
     "id": "sales-analysis-report",
